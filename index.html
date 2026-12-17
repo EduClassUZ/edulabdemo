@@ -12794,5 +12794,2937 @@ console.log("Jami yig'indi =", summa);</textarea>
   });
 })();
 </script>
+   :root {
+    --el-p-bg: rgba(255, 255, 255, 0.92);
+    --el-p-card: #f8fafc;
+    --el-p-border: rgba(15, 23, 42, 0.12);
+    --el-p-text: #0f172a;
+    --el-p-muted: #64748b;
+    --el-p-accent: #10b981;
+    --el-p-accent-hover: #059669;
+    --el-p-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+  }
+  [data-theme="dark"] {
+    --el-p-bg: rgba(15, 23, 42, 0.94);
+    --el-p-card: #1e293b;
+    --el-p-border: rgba(255, 255, 255, 0.12);
+    --el-p-text: #f8fafc;
+    --el-p-muted: #94a3b8;
+    --el-p-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  [data-theme="emerald"] {
+    --el-p-bg: rgba(236, 253, 245, 0.95);
+    --el-p-card: #ffffff;
+    --el-p-border: rgba(16, 185, 129, 0.25);
+    --el-p-text: #064e3b;
+    --el-p-muted: #047857;
+  }
+
+  /* Yuqori profil kapsulasi */
+  #el-profile-pill {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 7px;
+    background: var(--el-p-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--el-p-border);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    color: var(--el-p-text);
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  #el-profile-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.2);
+  }
+  .el-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .el-pill-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .el-pill-name {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .el-pill-meta {
+    font-size: 11px;
+    color: var(--el-p-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Modal oynalar */
+  .el-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(2, 6, 23, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .el-modal-backdrop.open {
+    display: flex;
+    animation: elFadeIn 0.22s ease;
+  }
+  @keyframes elFadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .el-modal-box {
+    width: 100%;
+    max-width: 460px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--el-p-bg);
+    color: var(--el-p-text);
+    border: 1px solid var(--el-p-border);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: var(--el-p-shadow);
+  }
+  .el-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .el-modal-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+  }
+  .el-close-btn {
+    background: var(--el-p-card);
+    border: 1px solid var(--el-p-border);
+    color: var(--el-p-text);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .el-field {
+    margin-bottom: 12px;
+  }
+  .el-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--el-p-muted);
+    margin-bottom: 5px;
+  }
+  .el-input, .el-select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--el-p-border);
+    background: var(--el-p-card);
+    color: var(--el-p-text);
+    font-size: 14px;
+    outline: none;
+  }
+  .el-input:focus, .el-select:focus {
+    border-color: var(--el-p-accent);
+  }
+  .el-colors {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .el-color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.15s;
+  }
+  .el-color-dot.active {
+    border-color: var(--el-p-text);
+    transform: scale(1.12);
+  }
+  .el-btn {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 12px;
+    border: none;
+    background: var(--el-p-accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .el-btn:hover { background: var(--el-p-accent-hover); }
+  .el-btn-ghost {
+    background: transparent;
+    border: 1px solid var(--el-p-border);
+    color: var(--el-p-muted);
+    margin-top: 8px;
+  }
+  .el-btn-danger {
+    background: #ef4444;
+    margin-top: 10px;
+  }
+
+  /* Avval kirgan o'quvchilar ro'yxati */
+  .el-saved-users {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--el-p-border);
+  }
+  .el-user-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 14px;
+    background: var(--el-p-card);
+    border: 1px solid var(--el-p-border);
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .el-user-chip:hover { border-color: var(--el-p-accent); }
+  .el-user-chip-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Kabinet tablari */
+  .el-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--el-p-card);
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    border: 1px solid var(--el-p-border);
+  }
+  .el-tab {
+    flex: 1;
+    padding: 8px 6px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--el-p-muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .el-tab.active {
+    background: var(--el-p-accent);
+    color: #fff;
+  }
+  .el-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .el-stat-card {
+    background: var(--el-p-card);
+    border: 1px solid var(--el-p-border);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+  }
+  .el-stat-val { font-size: 17px; font-weight: 800; }
+  .el-stat-lbl { font-size: 11px; color: var(--el-p-muted); }
+  .el-log-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--el-p-card);
+    border: 1px solid var(--el-p-border);
+    margin-bottom: 7px;
+    font-size: 12px;
+  }
+  .el-error {
+    color: #ef4444;
+    font-size: 12px;
+    margin-bottom: 10px;
+    display: none;
+  }
+</style>
+
+<!-- Yuqori profil kapsulasi -->
+<div id="el-profile-pill" title="O‘quvchi kabinetini ochish">
+  <div class="el-avatar" id="el-pill-avatar" style="background:#10b981;">?</div>
+  <div class="el-pill-info">
+    <span class="el-pill-name" id="el-pill-name">Kirish</span>
+    <span class="el-pill-meta" id="el-pill-meta">Profilni tanlang</span>
+  </div>
+</div>
+
+<!-- 1. Kirish / Ro'yxatdan o'tish oynasi -->
+<div class="el-modal-backdrop" id="el-auth-modal">
+  <div class="el-modal-box">
+    <div class="el-modal-header">
+      <h3 class="el-modal-title">🎓 EduLab — O‘quvchi kirishi</h3>
+    </div>
+
+    <div class="el-saved-users" id="el-saved-users-box" style="display:none;">
+      <div style="font-size:12px;font-weight:700;color:var(--el-p-muted);margin-bottom:8px;">
+        Avval kirgan o‘quvchilar (bir bosishda kirish):
+      </div>
+      <div id="el-saved-users-list"></div>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;margin-bottom:10px;">Yangi o‘quvchi profili yaratish:</div>
+    <div class="el-error" id="el-auth-error"></div>
+
+    <div class="el-field">
+      <label>Ismingiz *</label>
+      <input type="text" class="el-input" id="el-reg-first" placeholder="Masalan: Husniddin">
+    </div>
+    <div class="el-field">
+      <label>Familiyangiz *</label>
+      <input type="text" class="el-input" id="el-reg-last" placeholder="Masalan: Yuldashev">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="el-field">
+        <label>Sinfingiz</label>
+        <select class="el-select" id="el-reg-grade">
+          <option value="8-sinf">8-sinf</option>
+          <option value="9-sinf" selected>9-sinf</option>
+          <option value="Ustoz">Ustoz</option>
+        </select>
+      </div>
+      <div class="el-field">
+        <label>PIN-kod (ixtiyoriy, 4 raqam)</label>
+        <input type="password" maxlength="4" inputmode="numeric" class="el-input" id="el-reg-pin" placeholder="1234">
+      </div>
+    </div>
+    <div class="el-field">
+      <label>Avatar rangi</label>
+      <div class="el-colors" id="el-reg-colors">
+        <div class="el-color-dot active" data-color="#10b981" style="background:#10b981;"></div>
+        <div class="el-color-dot" data-color="#3b82f6" style="background:#3b82f6;"></div>
+        <div class="el-color-dot" data-color="#8b5cf6" style="background:#8b5cf6;"></div>
+        <div class="el-color-dot" data-color="#f59e0b" style="background:#f59e0b;"></div>
+        <div class="el-color-dot" data-color="#ec4899" style="background:#ec4899;"></div>
+      </div>
+    </div>
+
+    <button class="el-btn" id="el-reg-submit">Profilni ochish va boshlash →</button>
+    <button class="el-btn el-btn-ghost" id="el-guest-btn">Mehmon sifatida kirish</button>
+  </div>
+</div>
+
+<!-- 2. Shaxsiy Kabinet va Kirishlar Tarixi oynasi -->
+<div class="el-modal-backdrop" id="el-cabinet-modal">
+  <div class="el-modal-box">
+    <div class="el-modal-header">
+      <h3 class="el-modal-title" id="el-cab-title">Shaxsiy kabinet</h3>
+      <button class="el-close-btn" id="el-cab-close">✕</button>
+    </div>
+
+    <div class="el-tabs">
+      <button class="el-tab active" data-tab="profile">👤 Profil</button>
+      <button class="el-tab" data-tab="quarters">📊 Choraklik tahlil</button>
+      <button class="el-tab" data-tab="history">🕒 Kirish tarixi</button>
+    </div>
+
+    <!-- Tab 1: Profil -->
+    <div id="el-tab-profile">
+      <div class="el-stat-grid">
+        <div class="el-stat-card">
+          <div class="el-stat-val" id="el-stat-coins">🪙 0</div>
+          <div class="el-stat-lbl">Coinlar</div>
+        </div>
+        <div class="el-stat-card">
+          <div class="el-stat-val" id="el-stat-streak">🔥 1</div>
+          <div class="el-stat-lbl">Kunlik seriya</div>
+        </div>
+        <div class="el-stat-card">
+          <div class="el-stat-val" id="el-stat-tests">0</div>
+          <div class="el-stat-lbl">Testlar</div>
+        </div>
+      </div>
+
+      <div class="el-field">
+        <label>Ism</label>
+        <input type="text" class="el-input" id="el-edit-first">
+      </div>
+      <div class="el-field">
+        <label>Familiya</label>
+        <input type="text" class="el-input" id="el-edit-last">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="el-field">
+          <label>Sinf</label>
+          <select class="el-select" id="el-edit-grade">
+            <option value="8-sinf">8-sinf</option>
+            <option value="9-sinf">9-sinf</option>
+            <option value="Ustoz">Ustoz</option>
+          </select>
+        </div>
+        <div class="el-field">
+          <label>Yangi PIN-kod (bo‘sh = o‘zgarmaydi)</label>
+          <input type="password" maxlength="4" inputmode="numeric" class="el-input" id="el-edit-pin" placeholder="••••">
+        </div>
+      </div>
+      <button class="el-btn" id="el-save-profile">O‘zgarishlarni saqlash</button>
+      <button class="el-btn el-btn-danger" id="el-switch-user">Chiqish / Boshqa o‘quvchi</button>
+    </div>
+
+    <!-- Tab 2: Choraklik natijalar -->
+    <div id="el-tab-quarters" style="display:none;">
+      <div class="el-field">
+        <select class="el-select" id="el-quarter-filter">
+          <option value="all">Barcha choraklar</option>
+          <option value="1">1-chorak</option>
+          <option value="2">2-chorak</option>
+          <option value="3">3-chorak</option>
+          <option value="4">4-chorak</option>
+        </select>
+      </div>
+      <div id="el-quarter-summary" style="font-size:13px;margin-bottom:10px;"></div>
+      <div id="el-tests-list"></div>
+    </div>
+
+    <!-- Tab 3: Kirishlar tarixi -->
+    <div id="el-tab-history" style="display:none;">
+      <div style="font-size:12px;color:var(--el-p-muted);margin-bottom:8px;">
+        Ushbu qurilmadan tizimga kirishlar jurnali:
+      </div>
+      <div id="el-history-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const DB_KEY = 'edulab_v2_database';
+  const SESSION_KEY = 'edulab_v2_active_user';
+
+  // Markaziy izolyatsiya qilingan baza (keyingi 2-3-4 bosqichlar ham shunga ulanadi)
+  function loadDB() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(DB_KEY));
+      if (raw && raw.users && Array.isArray(raw.loginHistory)) return raw;
+    } catch (e) {}
+    return { users: {}, loginHistory: [] };
+  }
+
+  function saveDB(db) {
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
+  }
+
+  function getActiveUserId() {
+    return localStorage.getItem(SESSION_KEY) || '';
+  }
+
+  function formatNow() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} • ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function getTodayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // Keyingi modullar uchun global API
+  window.EduLabStore = {
+    getCurrentUser() {
+      const db = loadDB();
+      const id = getActiveUserId();
+      return id && db.users[id] ? db.users[id] : null;
+    },
+    getAllUsers() {
+      return Object.values(loadDB().users);
+    },
+    updateCurrentUser(updater) {
+      const db = loadDB();
+      const id = getActiveUserId();
+      if (!id || !db.users[id]) return null;
+      updater(db.users[id]);
+      saveDB(db);
+      renderPill();
+      return db.users[id];
+    },
+    // 2-bosqichda test natijasini saqlash uchun tayyor funksiya
+    recordTestResult({ subject, topic, score, total, quarter }) {
+      return this.updateCurrentUser(u => {
+        const pct = Math.round((score / total) * 100);
+        const earnedCoins = pct >= 80 ? 5 : pct >= 50 ? 3 : 1;
+        u.coins = (u.coins || 0) + earnedCoins;
+        u.tests = u.tests || [];
+        u.tests.unshift({
+          id: 't_' + Date.now(),
+          subject,
+          topic,
+          score,
+          total,
+          pct,
+          quarter: String(quarter || detectQuarter()),
+          date: formatNow()
+        });
+      });
+    }
+  };
+
+  function detectQuarter() {
+    const m = new Date().getMonth() + 1;
+    if (m === 9 || m === 10) return '1';
+    if (m === 11 || m === 12) return '2';
+    if (m >= 1 && m <= 3) return '3';
+    return '4';
+  }
+
+  function recordLogin(user) {
+    const db = loadDB();
+    const today = getTodayStr();
+    if (user.lastActiveDate !== today) {
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      user.streak = (user.lastActiveDate === yesterday) ? (user.streak || 1) + 1 : 1;
+      user.lastActiveDate = today;
+    }
+    user.loginCount = (user.loginCount || 0) + 1;
+    db.users[user.id] = user;
+    db.loginHistory.unshift({
+      userId: user.id,
+      fullName: `${user.firstName} ${user.lastName}`,
+      grade: user.grade,
+      time: formatNow()
+    });
+    if (db.loginHistory.length > 100) db.loginHistory.length = 100;
+    saveDB(db);
+  }
+
+  function loginAs(userId) {
+    const db = loadDB();
+    const user = db.users[userId];
+    if (!user) return;
+    if (user.pin) {
+      const entered = prompt(`${user.firstName} ${user.lastName} profili uchun 4 raqamli PIN-kodni kiriting:`);
+      if (entered !== user.pin) {
+        alert('PIN-kod noto‘g‘ri!');
+        return;
+      }
+    }
+    localStorage.setItem(SESSION_KEY, user.id);
+    recordLogin(user);
+    document.getElementById('el-auth-modal').classList.remove('open');
+    renderPill();
+  }
+
+  function renderPill() {
+    const user = window.EduLabStore.getCurrentUser();
+    const avatar = document.getElementById('el-pill-avatar');
+    const nameEl = document.getElementById('el-pill-name');
+    const metaEl = document.getElementById('el-pill-meta');
+
+    if (!user) {
+      avatar.textContent = '👤';
+      avatar.style.background = '#64748b';
+      nameEl.textContent = 'Mehmon';
+      metaEl.textContent = 'Profilga kirish →';
+      return;
+    }
+    const initials = ((user.firstName[0] || '') + (user.lastName[0] || '')).toUpperCase();
+    avatar.textContent = initials;
+    avatar.style.background = user.color || '#10b981';
+    nameEl.textContent = `${user.firstName} ${user.lastName[0] ? user.lastName[0] + '.' : ''}`;
+    metaEl.textContent = `${user.grade} • 🪙 ${user.coins || 0} • 🔥 ${user.streak || 1}`;
+  }
+
+  function openAuthModal() {
+    const db = loadDB();
+    const users = Object.values(db.users);
+    const box = document.getElementById('el-saved-users-box');
+    const list = document.getElementById('el-saved-users-list');
+
+    if (users.length > 0) {
+      box.style.display = 'block';
+      list.innerHTML = users.map(u => {
+        const ini = ((u.firstName[0] || '') + (u.lastName[0] || '')).toUpperCase();
+        return `
+          <div class="el-user-chip" data-uid="${u.id}">
+            <div class="el-user-chip-left">
+              <div class="el-avatar" style="background:${u.color || '#10b981'};width:32px;height:32px;font-size:12px;">${ini}</div>
+              <div>
+                <div style="font-weight:700;font-size:13px;">${u.firstName} ${u.lastName} ${u.pin ? '🔒' : ''}</div>
+                <div style="font-size:11px;color:var(--el-p-muted);">${u.grade} • 🪙 ${u.coins || 0}</div>
+              </div>
+            </div>
+            <span style="font-size:12px;font-weight:700;color:var(--el-p-accent);">Kirish →</span>
+          </div>
+        `;
+      }).join('');
+      list.querySelectorAll('.el-user-chip').forEach(el => {
+        el.onclick = () => loginAs(el.dataset.uid);
+      });
+    } else {
+      box.style.display = 'none';
+    }
+    document.getElementById('el-auth-modal').classList.add('open');
+  }
+
+  function openCabinetModal() {
+    const user = window.EduLabStore.getCurrentUser();
+    if (!user) {
+      openAuthModal();
+      return;
+    }
+    document.getElementById('el-cab-title').textContent = `${user.firstName} ${user.lastName}`;
+    document.getElementById('el-stat-coins').textContent = `🪙 ${user.coins || 0}`;
+    document.getElementById('el-stat-streak').textContent = `🔥 ${user.streak || 1}`;
+    document.getElementById('el-stat-tests').textContent = (user.tests || []).length;
+
+    document.getElementById('el-edit-first').value = user.firstName;
+    document.getElementById('el-edit-last').value = user.lastName;
+    document.getElementById('el-edit-grade').value = user.grade;
+    document.getElementById('el-edit-pin').value = '';
+
+    renderQuartersTab(user);
+    renderHistoryTab();
+    document.getElementById('el-cabinet-modal').classList.add('open');
+  }
+
+  function renderQuartersTab(user) {
+    const q = document.getElementById('el-quarter-filter').value;
+    const allTests = user.tests || [];
+    const filtered = q === 'all' ? allTests : allTests.filter(t => String(t.quarter) === q);
+    const sumEl = document.getElementById('el-quarter-summary');
+    const listEl = document.getElementById('el-tests-list');
+
+    if (filtered.length === 0) {
+      sumEl.innerHTML = '';
+      listEl.innerHTML = `<div style="text-align:center;padding:20px;color:var(--el-p-muted);font-size:13px;">
+        Hozircha bu chorak bo‘yicha test natijalari yo‘q. Test ishlaganingizda barcha natijalar shu yerda tahlil qilinadi!
+      </div>`;
+      return;
+    }
+    const avg = Math.round(filtered.reduce((s, t) => s + t.pct, 0) / filtered.length);
+    sumEl.innerHTML = `<strong>O‘rtacha natija:</strong> ${avg}% (${filtered.length} ta test)`;
+    listEl.innerHTML = filtered.map(t => `
+      <div class="el-log-item">
+        <div>
+          <div style="font-weight:700;">${t.subject} — ${t.topic}</div>
+          <div style="font-size:11px;color:var(--el-p-muted);">${t.quarter}-chorak • ${t.date}</div>
+        </div>
+        <div style="font-weight:800;color:${t.pct >= 70 ? '#10b981' : '#f59e0b'};">${t.score}/${t.total} (${t.pct}%)</div>
+      </div>
+    `).join('');
+  }
+
+  function renderHistoryTab() {
+    const db = loadDB();
+    const listEl = document.getElementById('el-history-list');
+    if (!db.loginHistory.length) {
+      listEl.innerHTML = `<div style="color:var(--el-p-muted);font-size:13px;">Tarix bo‘sh.</div>`;
+      return;
+    }
+    listEl.innerHTML = db.loginHistory.map(h => `
+      <div class="el-log-item">
+        <div>
+          <div style="font-weight:700;">${h.fullName}</div>
+          <div style="font-size:11px;color:var(--el-p-muted);">${h.grade}</div>
+        </div>
+        <div style="font-size:11px;color:var(--el-p-muted);">${h.time}</div>
+      </div>
+    `).join('');
+  }
+
+  // Rang tanlash
+  let selectedColor = '#10b981';
+  document.querySelectorAll('#el-reg-colors .el-color-dot').forEach(dot => {
+    dot.onclick = () => {
+      document.querySelectorAll('#el-reg-colors .el-color-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+      selectedColor = dot.dataset.color;
+    };
+  });
+
+  // Yangi profil yaratish
+  document.getElementById('el-reg-submit').onclick = () => {
+    const firstName = document.getElementById('el-reg-first').value.trim();
+    const lastName = document.getElementById('el-reg-last').value.trim();
+    const grade = document.getElementById('el-reg-grade').value;
+    const pin = document.getElementById('el-reg-pin').value.trim();
+    const err = document.getElementById('el-auth-error');
+
+    if (!firstName || !lastName) {
+      err.textContent = 'Iltimos, ism va familiyangizni kiriting.';
+      err.style.display = 'block';
+      return;
+    }
+    if (pin && !/^\d{4}$/.test(pin)) {
+      err.textContent = 'PIN-kod aniq 4 ta raqamdan iborat bo‘lishi kerak.';
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+
+    const newUser = {
+      id: 'u_' + Date.now(),
+      firstName,
+      lastName,
+      grade,
+      pin: pin || '',
+      color: selectedColor,
+      coins: 10, // Boshlang'ich sovg'a coin
+      streak: 1,
+      lastActiveDate: getTodayStr(),
+      loginCount: 0,
+      tests: [],
+      completedTasks: {},
+      pathProgress: {}
+    };
+    localStorage.setItem(SESSION_KEY, newUser.id);
+    recordLogin(newUser);
+    document.getElementById('el-auth-modal').classList.remove('open');
+    renderPill();
+  };
+
+  // Mehmon sifatida kirish
+  document.getElementById('el-guest-btn').onclick = () => {
+    document.getElementById('el-auth-modal').classList.remove('open');
+    renderPill();
+  };
+
+  // Kabinet boshqaruvi
+  document.getElementById('el-profile-pill').onclick = openCabinetModal;
+  document.getElementById('el-cab-close').onclick = () => {
+    document.getElementById('el-cabinet-modal').classList.remove('open');
+  };
+
+  document.querySelectorAll('#el-cabinet-modal .el-tab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('#el-cabinet-modal .el-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = tab.dataset.tab;
+      document.getElementById('el-tab-profile').style.display = target === 'profile' ? 'block' : 'none';
+      document.getElementById('el-tab-quarters').style.display = target === 'quarters' ? 'block' : 'none';
+      document.getElementById('el-tab-history').style.display = target === 'history' ? 'block' : 'none';
+    };
+  });
+
+  document.getElementById('el-quarter-filter').onchange = () => {
+    const u = window.EduLabStore.getCurrentUser();
+    if (u) renderQuartersTab(u);
+  };
+
+  document.getElementById('el-save-profile').onclick = () => {
+    const fn = document.getElementById('el-edit-first').value.trim();
+    const ln = document.getElementById('el-edit-last').value.trim();
+    const gr = document.getElementById('el-edit-grade').value;
+    const newPin = document.getElementById('el-edit-pin').value.trim();
+    if (!fn || !ln) return alert('Ism va familiya bo‘sh bo‘lmasin.');
+    if (newPin && !/^\d{4}$/.test(newPin)) return alert('PIN-kod 4 ta raqam bo‘lishi kerak.');
+
+    window.EduLabStore.updateCurrentUser(u => {
+      u.firstName = fn;
+      u.lastName = ln;
+      u.grade = gr;
+      if (newPin) u.pin = newPin;
+    });
+    document.getElementById('el-cabinet-modal').classList.remove('open');
+  };
+
+  document.getElementById('el-switch-user').onclick = () => {
+    localStorage.removeItem(SESSION_KEY);
+    document.getElementById('el-cabinet-modal').classList.remove('open');
+    renderPill();
+    openAuthModal();
+  };
+
+  // Sahifa ochilganda tekshirish
+  renderPill();
+  if (!window.EduLabStore.getCurrentUser()) {
+    openAuthModal();
+  }
+})();
+</script>
+<!-- ==================== EDULAB MODULE 1 (FIXED CONTRAST & CLEAN LAYOUT) ==================== -->
+<style>
+  :root {
+    --elw-bg: #f8fafc;
+    --elw-surface: #ffffff;
+    --elw-soft: #f1f5f9;
+    --elw-border: rgba(15, 23, 42, 0.12);
+    --elw-text: #0f172a;
+    --elw-muted: #475569;
+    --elw-green: #10b981;
+    --elw-green-dark: #059669;
+    --elw-green-soft: rgba(16, 185, 129, 0.14);
+    --elw-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --elw-bg: #090d16;
+    --elw-surface: #111827;
+    --elw-soft: #1e293b;
+    --elw-border: rgba(255, 255, 255, 0.12);
+    --elw-text: #f8fafc;
+    --elw-muted: #94a3b8;
+    --elw-green-soft: rgba(16, 185, 129, 0.18);
+    --elw-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  }
+  [data-theme="emerald"] {
+    --elw-bg: #ecfdf5;
+    --elw-surface: #ffffff;
+    --elw-soft: #d1fae5;
+    --elw-border: rgba(16, 185, 129, 0.24);
+    --elw-text: #064e3b;
+    --elw-muted: #047857;
+    --elw-green-soft: rgba(16, 185, 129, 0.16);
+  }
+
+  /* To'liq ekranli keng kutib olish sahifasi */
+  #elw-welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9995;
+    display: none;
+    overflow-y: auto;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.16), transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(59, 130, 246, 0.12), transparent 45%),
+      var(--elw-bg);
+    color: var(--elw-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 32px 24px;
+  }
+  #elw-welcome-screen.open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .elw-welcome-grid {
+    width: 100%;
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .elw-welcome-grid { grid-template-columns: 1fr; gap: 24px; }
+    #elw-welcome-screen.open { align-items: flex-start; }
+  }
+  .elw-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--elw-green-soft);
+    color: #047857;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+  [data-theme="dark"] .elw-hero-badge { color: #34d399; }
+  .elw-hero-title {
+    font-size: clamp(32px, 4.4vw, 50px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0 0 16px 0;
+  }
+  .elw-hero-title span {
+    background: linear-gradient(135deg, #10b981, #059669);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .elw-hero-desc {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--elw-muted);
+    margin: 0 0 24px 0;
+    max-width: 520px;
+  }
+  .elw-features-mini {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 540px;
+  }
+  .elw-feat-item {
+    background: var(--elw-surface);
+    border: 1px solid var(--elw-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--elw-shadow);
+  }
+  .elw-feat-item strong { display: block; font-size: 14px; margin-bottom: 3px; }
+  .elw-feat-item span { font-size: 12.5px; color: var(--elw-muted); }
+
+  .elw-auth-card {
+    background: var(--elw-surface);
+    border: 1px solid var(--elw-border);
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: var(--elw-shadow);
+  }
+  .elw-card-heading { font-size: 22px; font-weight: 800; margin: 0 0 6px 0; }
+  .elw-card-sub { font-size: 14px; color: var(--elw-muted); margin: 0 0 20px 0; }
+  .elw-users-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+    max-height: 190px;
+    overflow-y: auto;
+  }
+  .elw-user-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--elw-soft);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .elw-user-tile:hover {
+    border-color: var(--elw-green);
+    background: var(--elw-green-soft);
+    transform: translateY(-2px);
+  }
+  .elw-av {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .elw-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) {
+    .elw-form-row { grid-template-columns: 1fr; }
+    .elw-auth-card { padding: 22px; border-radius: 22px; }
+  }
+  .elw-group { margin-bottom: 14px; }
+  .elw-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--elw-text); }
+  .elw-control {
+    width: 100%;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--elw-border);
+    background: var(--elw-soft);
+    color: var(--elw-text);
+    font-size: 14.5px;
+    outline: none;
+  }
+  .elw-control:focus { border-color: var(--elw-green); background: var(--elw-surface); }
+  .elw-grade-pills { display: flex; gap: 8px; }
+  .elw-grade-pill {
+    flex: 1;
+    height: 46px;
+    border-radius: 14px;
+    border: 1.5px solid var(--elw-border);
+    background: var(--elw-soft);
+    color: var(--elw-text);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .elw-grade-pill.active { background: var(--elw-green); border-color: var(--elw-green); color: #fff; }
+  .elw-color-row { display: flex; align-items: center; gap: 12px; }
+  .elw-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+  }
+  .elw-swatch.active { border-color: var(--elw-text); transform: scale(1.14); }
+  .elw-primary-btn {
+    width: 100%;
+    height: 50px;
+    border-radius: 15px;
+    border: none;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+  }
+  .elw-secondary-btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 10px;
+    border-radius: 14px;
+    border: 1.5px solid var(--elw-border);
+    background: transparent;
+    color: var(--elw-muted);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* TUZATILGAN PANEL: Aniq kontrast va ustma-ust tushmaydigan flex joylashuv */
+  #elw-banner-strip {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 10px 24px rgba(6, 95, 70, 0.22);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #ffffff;
+    position: relative;
+    z-index: 2;
+  }
+  .elw-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1 1 240px;
+  }
+  .elw-banner-text {
+    min-width: 0;
+  }
+  .elw-banner-title {
+    font-weight: 800;
+    font-size: 15px;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+  .elw-banner-sub {
+    font-size: 12.5px;
+    color: #d1fae5;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .elw-banner-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .elw-chip-stat {
+    padding: 7px 12px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .elw-banner-open-btn {
+    padding: 8px 15px;
+    border-radius: 11px;
+    border: none;
+    background: #ffffff;
+    color: #065f46;
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .elw-banner-open-btn:hover { background: #ecfdf5; }
+
+  /* Keng Shaxsiy Kabinet sahifasi */
+  #elw-cabinet-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9985;
+    overflow-y: auto;
+    background: var(--elw-bg);
+    color: var(--elw-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 28px 24px 60px 24px;
+  }
+  #elw-cabinet-page.open { display: block; }
+  .elw-cab-container { max-width: 1120px; margin: 0 auto; }
+  .elw-cab-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--elw-surface);
+    border: 1px solid var(--elw-border);
+    border-radius: 24px;
+    padding: 20px 24px;
+    box-shadow: var(--elw-shadow);
+    margin-bottom: 22px;
+  }
+  .elw-back-btn {
+    padding: 10px 18px;
+    border-radius: 13px;
+    border: 1.5px solid var(--elw-border);
+    background: var(--elw-soft);
+    color: var(--elw-text);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .elw-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 900px) { .elw-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .elw-kpi-grid { grid-template-columns: 1fr; } }
+  .elw-kpi-card {
+    background: var(--elw-surface);
+    border: 1px solid var(--elw-border);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: var(--elw-shadow);
+  }
+  .elw-kpi-lbl { font-size: 13px; color: var(--elw-muted); font-weight: 600; }
+  .elw-kpi-val { font-size: 28px; font-weight: 900; margin-top: 6px; }
+  .elw-two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+  @media (max-width: 900px) { .elw-two-col { grid-template-columns: 1fr; } }
+  .elw-panel {
+    background: var(--elw-surface);
+    border: 1px solid var(--elw-border);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--elw-shadow);
+    margin-bottom: 20px;
+  }
+  .elw-panel-title { font-size: 18px; font-weight: 800; margin: 0 0 14px 0; }
+  .elw-subtabs {
+    display: inline-flex;
+    gap: 8px;
+    background: var(--elw-soft);
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+  .elw-subtab {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--elw-muted);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .elw-subtab.active {
+    background: var(--elw-surface);
+    color: var(--elw-text);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+  .elw-row-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 15px;
+    background: var(--elw-soft);
+    margin-bottom: 10px;
+    font-size: 13.5px;
+  }
+  .elw-err-msg { color: #ef4444; font-size: 13px; font-weight: 600; margin-bottom: 12px; display: none; }
+</style>
+
+<!-- 1. TO'LIQ EKRANLI KENG KUTIB OLISH SAHIFASI -->
+<div id="elw-welcome-screen">
+  <div class="elw-welcome-grid">
+    <div>
+      <div class="elw-hero-badge">🎓 EduLab • 8–9-sinf interaktiv ekotizimi</div>
+      <h1 class="elw-hero-title">Bilimlarni o‘yin va <span>aniq tahlil</span> bilan o‘zlashtiring</h1>
+      <p class="elw-hero-desc">
+        Har bir o‘quvchining shaxsiy profili, alohida test natijalari, 1–4-chorak o‘sish tahlili,
+        coinlar, kunlik seriya va kirishlar tarixi xavfsiz saqlanadi.
+      </p>
+      <div class="elw-features-mini">
+        <div class="elw-feat-item">
+          <strong>🔐 Shaxsiy izolyatsiya</strong>
+          <span>Har o‘quvchining o‘z ID, PIN va natijalari</span>
+        </div>
+        <div class="elw-feat-item">
+          <strong>📊 1–4-chorak tahlili</strong>
+          <span>Har bir test bo‘yicha o‘sish va o‘rtacha ball</span>
+        </div>
+        <div class="elw-feat-item">
+          <strong>🪙 Coin va Streak</strong>
+          <span>Faollik uchun ball va uzluksiz kunlar</span>
+        </div>
+        <div class="elw-feat-item">
+          <strong>🕒 Kirishlar jurnali</strong>
+          <span>Kim qachon kirgani aniq vaqti bilan yoziladi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="elw-auth-card">
+      <h2 class="elw-card-heading">Tizimga kirish</h2>
+      <p class="elw-card-sub">Avvalgi profilingizni tanlang yoki yangi o‘quvchi profili yarating.</p>
+
+      <div id="elw-existing-block" style="display:none;">
+        <div class="elw-label">Saqlangan profillar</div>
+        <div class="elw-users-row" id="elw-existing-list"></div>
+      </div>
+
+      <div class="elw-err-msg" id="elw-auth-err"></div>
+
+      <div class="elw-form-row">
+        <div class="elw-group">
+          <label class="elw-label">Ism *</label>
+          <input type="text" class="elw-control" id="elw-in-first" placeholder="Husniddin">
+        </div>
+        <div class="elw-group">
+          <label class="elw-label">Familiya *</label>
+          <input type="text" class="elw-control" id="elw-in-last" placeholder="Yuldashev">
+        </div>
+      </div>
+
+      <div class="elw-form-row">
+        <div class="elw-group">
+          <label class="elw-label">Sinf</label>
+          <div class="elw-grade-pills" id="elw-grade-pills">
+            <button type="button" class="elw-grade-pill" data-grade="8-sinf">8-sinf</button>
+            <button type="button" class="elw-grade-pill active" data-grade="9-sinf">9-sinf</button>
+            <button type="button" class="elw-grade-pill" data-grade="Ustoz">Ustoz</button>
+          </div>
+        </div>
+        <div class="elw-group">
+          <label class="elw-label">PIN-kod (ixtiyoriy, 4 raqam)</label>
+          <input type="password" maxlength="4" inputmode="numeric" class="elw-control" id="elw-in-pin" placeholder="Masalan: 2026">
+        </div>
+      </div>
+
+      <div class="elw-group">
+        <label class="elw-label">Profil rangi</label>
+        <div class="elw-color-row" id="elw-color-row">
+          <div class="elw-swatch active" data-c="#10b981" style="background:#10b981;"></div>
+          <div class="elw-swatch" data-c="#0ea5e9" style="background:#0ea5e9;"></div>
+          <div class="elw-swatch" data-c="#8b5cf6" style="background:#8b5cf6;"></div>
+          <div class="elw-swatch" data-c="#f59e0b" style="background:#f59e0b;"></div>
+          <div class="elw-swatch" data-c="#ec4899" style="background:#ec4899;"></div>
+        </div>
+      </div>
+
+      <button type="button" class="elw-primary-btn" id="elw-create-btn">Profil yaratish va EduLab’ga kirish →</button>
+      <button type="button" class="elw-secondary-btn" id="elw-guest-btn">Mehmon sifatida davom etish</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. KENG SHAXSIY KABINET SAHIFASI -->
+<div id="elw-cabinet-page">
+  <div class="elw-cab-container">
+    <div class="elw-cab-topbar">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="elw-av" id="elw-cab-avatar" style="width:52px;height:52px;font-size:18px;background:#10b981;">HY</div>
+        <div>
+          <h2 style="margin:0;font-size:22px;font-weight:900;" id="elw-cab-fullname">O‘quvchi</h2>
+          <div style="font-size:13.5px;color:var(--elw-muted);margin-top:2px;" id="elw-cab-sub">9-sinf • Shaxsiy o‘quv kabineti</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button type="button" class="elw-back-btn" id="elw-switch-account-btn">🔄 Boshqa o‘quvchi</button>
+        <button type="button" class="elw-back-btn" id="elw-close-cab-btn">← Asosiy sahifaga qaytish</button>
+      </div>
+    </div>
+
+    <div class="elw-kpi-grid">
+      <div class="elw-kpi-card">
+        <div class="elw-kpi-lbl">To‘plangan Coinlar</div>
+        <div class="elw-kpi-val" id="elw-kpi-coins">🪙 0</div>
+      </div>
+      <div class="elw-kpi-card">
+        <div class="elw-kpi-lbl">Kunlik faollik (Streak)</div>
+        <div class="elw-kpi-val" id="elw-kpi-streak">🔥 1 kun</div>
+      </div>
+      <div class="elw-kpi-card">
+        <div class="elw-kpi-lbl">Ishlangan testlar</div>
+        <div class="elw-kpi-val" id="elw-kpi-tests">0</div>
+      </div>
+      <div class="elw-kpi-card">
+        <div class="elw-kpi-lbl">O‘rtacha ko‘rsatkich</div>
+        <div class="elw-kpi-val" id="elw-kpi-avg">—</div>
+      </div>
+    </div>
+
+    <div class="elw-subtabs" id="elw-cab-subtabs">
+      <button type="button" class="elw-subtab active" data-view="analytics">📊 Choraklik tahlil va Testlar</button>
+      <button type="button" class="elw-subtab" data-view="history">🕒 Kirishlar tarixi</button>
+      <button type="button" class="elw-subtab" data-view="settings">⚙️ Profil sozlamalari</button>
+    </div>
+
+    <div id="elw-view-analytics" class="elw-two-col">
+      <div class="elw-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <h3 class="elw-panel-title" style="margin:0;">Test natijalari jurnali</h3>
+          <select class="elw-control" id="elw-q-select" style="width:170px;height:38px;font-size:13px;">
+            <option value="all">Barcha choraklar</option>
+            <option value="1">1-chorak</option>
+            <option value="2">2-chorak</option>
+            <option value="3">3-chorak</option>
+            <option value="4">4-chorak</option>
+          </select>
+        </div>
+        <div id="elw-tests-container"></div>
+      </div>
+
+      <div class="elw-panel">
+        <h3 class="elw-panel-title">1–4-chorak tahlili</h3>
+        <div id="elw-quarters-breakdown"></div>
+      </div>
+    </div>
+
+    <div id="elw-view-history" class="elw-panel" style="display:none;">
+      <h3 class="elw-panel-title">Tizimga kirishlar tarixi (Audit Log)</h3>
+      <div id="elw-history-container"></div>
+    </div>
+
+    <div id="elw-view-settings" class="elw-panel" style="display:none;max-width:620px;">
+      <h3 class="elw-panel-title">Profilni tahrirlash</h3>
+      <div class="elw-form-row">
+        <div class="elw-group">
+          <label class="elw-label">Ism</label>
+          <input type="text" class="elw-control" id="elw-edit-first">
+        </div>
+        <div class="elw-group">
+          <label class="elw-label">Familiya</label>
+          <input type="text" class="elw-control" id="elw-edit-last">
+        </div>
+      </div>
+      <div class="elw-form-row">
+        <div class="elw-group">
+          <label class="elw-label">Sinf</label>
+          <select class="elw-control" id="elw-edit-grade">
+            <option value="8-sinf">8-sinf</option>
+            <option value="9-sinf">9-sinf</option>
+            <option value="Ustoz">Ustoz</option>
+          </select>
+        </div>
+        <div class="elw-group">
+          <label class="elw-label">Yangi PIN-kod (4 raqam)</label>
+          <input type="password" maxlength="4" inputmode="numeric" class="elw-control" id="elw-edit-pin" placeholder="O‘zgartirmaslik uchun bo‘sh qoldiring">
+        </div>
+      </div>
+      <button type="button" class="elw-primary-btn" id="elw-save-settings-btn" style="max-width:260px;">O‘zgarishlarni saqlash</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const DB_KEY = 'edulab_v3_store';
+  const ACTIVE_KEY = 'edulab_v3_active_id';
+
+  function loadStore() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(DB_KEY));
+      if (parsed && parsed.users && Array.isArray(parsed.logs)) return parsed;
+    } catch (e) {}
+    return { users: {}, logs: [] };
+  }
+  function saveStore(data) { localStorage.setItem(DB_KEY, JSON.stringify(data)); }
+  function getActiveId() { return localStorage.getItem(ACTIVE_KEY) || ''; }
+  function nowFormatted() {
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} • ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function todayISO() { return new Date().toISOString().slice(0, 10); }
+  function autoQuarter() {
+    const m = new Date().getMonth() + 1;
+    if (m === 9 || m === 10) return '1';
+    if (m === 11 || m === 12) return '2';
+    if (m >= 1 && m <= 3) return '3';
+    return '4';
+  }
+
+  window.EduLabStore = {
+    getCurrentUser() {
+      const db = loadStore(), id = getActiveId();
+      return id && db.users[id] ? db.users[id] : null;
+    },
+    getAllUsers() { return Object.values(loadStore().users); },
+    mutateCurrentUser(fn) {
+      const db = loadStore(), id = getActiveId();
+      if (!id || !db.users[id]) return null;
+      fn(db.users[id]);
+      saveStore(db);
+      syncBannerStrip();
+      return db.users[id];
+    },
+    addTestResult({ subject, topic, score, total, quarter }) {
+      return this.mutateCurrentUser(u => {
+        const pct = Math.round((score / Math.max(1, total)) * 100);
+        const bonus = pct >= 80 ? 5 : pct >= 50 ? 3 : 1;
+        u.coins = (u.coins || 0) + bonus;
+        u.tests = u.tests || [];
+        u.tests.unshift({
+          id: 'test_' + Date.now(),
+          subject: subject || 'Umumiy fan',
+          topic: topic || 'Mavzu testi',
+          score, total, pct,
+          quarter: String(quarter || autoQuarter()),
+          date: nowFormatted()
+        });
+      });
+    },
+    addCoins(amount) {
+      return this.mutateCurrentUser(u => { u.coins = Math.max(0, (u.coins || 0) + amount); });
+    }
+  };
+
+  function recordVisit(user) {
+    const db = loadStore(), today = todayISO();
+    if (user.lastVisitDay !== today) {
+      const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      user.streak = (user.lastVisitDay === yest) ? (user.streak || 1) + 1 : 1;
+      user.lastVisitDay = today;
+    }
+    user.visits = (user.visits || 0) + 1;
+    db.users[user.id] = user;
+    db.logs.unshift({
+      userId: user.id,
+      name: `${user.firstName} ${user.lastName}`,
+      grade: user.grade,
+      time: nowFormatted()
+    });
+    if (db.logs.length > 150) db.logs.length = 150;
+    saveStore(db);
+  }
+
+  // Banner tagidan (ustma-ust tushmaydigan qilib) joylashtirish
+  function mountBannerStrip() {
+    if (document.getElementById('elw-banner-strip')) return;
+    const headings = Array.from(document.querySelectorAll('h1, h2'));
+    const heroHeading = headings.find(el =>
+      el.textContent && el.textContent.includes('Interaktiv elektron o‘quv-didaktik')
+    );
+    const heroCard = heroHeading
+      ? (heroHeading.closest('[class*="card"], [class*="banner"], [class*="hero"], section') || heroHeading.parentElement)
+      : null;
+
+    const strip = document.createElement('div');
+    strip.id = 'elw-banner-strip';
+    strip.innerHTML = `
+      <div class="elw-banner-left">
+        <div class="elw-av" id="elw-b-av" style="width:40px;height:40px;font-size:14px;background:#10b981;border:2px solid rgba(255,255,255,0.45);">EL</div>
+        <div class="elw-banner-text">
+          <div class="elw-banner-title" id="elw-b-title">Xush kelibsiz!</div>
+          <div class="elw-banner-sub" id="elw-b-sub">Shaxsiy profil va choraklik tahlil</div>
+        </div>
+      </div>
+      <div class="elw-banner-stats">
+        <span class="elw-chip-stat" id="elw-b-coins">🪙 0 Coin</span>
+        <span class="elw-chip-stat" id="elw-b-streak">🔥 1 kun</span>
+        <button type="button" class="elw-banner-open-btn" id="elw-b-open">Kabinet va Tahlil →</button>
+      </div>
+    `;
+
+    if (heroCard && heroCard.parentNode) {
+      heroCard.insertAdjacentElement('afterend', strip);
+    }
+    document.getElementById('elw-b-open').onclick = openCabinetPage;
+  }
+
+  function syncBannerStrip() {
+    mountBannerStrip();
+    const user = window.EduLabStore.getCurrentUser();
+    const av = document.getElementById('elw-b-av');
+    const title = document.getElementById('elw-b-title');
+    const sub = document.getElementById('elw-b-sub');
+    const coins = document.getElementById('elw-b-coins');
+    const streak = document.getElementById('elw-b-streak');
+    if (!av) return;
+
+    if (!user) {
+      av.textContent = '👤';
+      title.textContent = 'Mehmon rejimi';
+      sub.textContent = 'Shaxsiy natijalarni saqlash uchun profilga kiring';
+      coins.textContent = '🪙 0 Coin';
+      streak.textContent = '🔥 0 kun';
+      return;
+    }
+    av.textContent = ((user.firstName[0] || '') + (user.lastName[0] || '')).toUpperCase();
+    av.style.background = user.color || '#10b981';
+    title.textContent = `Salom, ${user.firstName} ${user.lastName}!`;
+    sub.textContent = `${user.grade} • ${(user.tests || []).length} ta test ishlangan`;
+    coins.textContent = `🪙 ${user.coins || 0} Coin`;
+    streak.textContent = `🔥 ${user.streak || 1} kun`;
+  }
+
+  function openWelcomeScreen() {
+    const users = window.EduLabStore.getAllUsers();
+    const block = document.getElementById('elw-existing-block');
+    const list = document.getElementById('elw-existing-list');
+
+    if (users.length > 0) {
+      block.style.display = 'block';
+      list.innerHTML = users.map(u => {
+        const ini = ((u.firstName[0] || '') + (u.lastName[0] || '')).toUpperCase();
+        return `
+          <div class="elw-user-tile" data-id="${u.id}">
+            <div class="elw-av" style="background:${u.color || '#10b981'};">${ini}</div>
+            <div style="min-width:0;">
+              <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                ${u.firstName} ${u.lastName} ${u.pin ? '🔒' : ''}
+              </div>
+              <div style="font-size:12px;color:var(--elw-muted);">${u.grade} • 🪙 ${u.coins || 0}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      list.querySelectorAll('.elw-user-tile').forEach(tile => {
+        tile.onclick = () => {
+          const db = loadStore(), u = db.users[tile.dataset.id];
+          if (!u) return;
+          if (u.pin) {
+            const code = prompt(`${u.firstName} ${u.lastName} profili uchun 4 raqamli PIN-kodni kiriting:`);
+            if (code !== u.pin) { alert('PIN-kod noto‘g‘ri!'); return; }
+          }
+          localStorage.setItem(ACTIVE_KEY, u.id);
+          recordVisit(u);
+          document.getElementById('elw-welcome-screen').classList.remove('open');
+          syncBannerStrip();
+        };
+      });
+    } else {
+      block.style.display = 'none';
+    }
+    document.getElementById('elw-welcome-screen').classList.add('open');
+  }
+
+  function openCabinetPage() {
+    const user = window.EduLabStore.getCurrentUser();
+    if (!user) { openWelcomeScreen(); return; }
+    const tests = user.tests || [];
+    const avg = tests.length
+      ? Math.round(tests.reduce((acc, item) => acc + item.pct, 0) / tests.length) + '%'
+      : '—';
+
+    const cabAv = document.getElementById('elw-cab-avatar');
+    cabAv.textContent = ((user.firstName[0] || '') + (user.lastName[0] || '')).toUpperCase();
+    cabAv.style.background = user.color || '#10b981';
+    document.getElementById('elw-cab-fullname').textContent = `${user.firstName} ${user.lastName}`;
+    document.getElementById('elw-cab-sub').textContent = `${user.grade} • Shaxsiy o‘quv kabineti`;
+
+    document.getElementById('elw-kpi-coins').textContent = `🪙 ${user.coins || 0}`;
+    document.getElementById('elw-kpi-streak').textContent = `🔥 ${user.streak || 1} kun`;
+    document.getElementById('elw-kpi-tests').textContent = tests.length;
+    document.getElementById('elw-kpi-avg').textContent = avg;
+
+    document.getElementById('elw-edit-first').value = user.firstName;
+    document.getElementById('elw-edit-last').value = user.lastName;
+    document.getElementById('elw-edit-grade').value = user.grade;
+    document.getElementById('elw-edit-pin').value = '';
+
+    renderAnalytics(user);
+    renderLogs();
+    document.getElementById('elw-cabinet-page').classList.add('open');
+  }
+
+  function renderAnalytics(user) {
+    const qFilter = document.getElementById('elw-q-select').value;
+    const tests = user.tests || [];
+    const filtered = qFilter === 'all' ? tests : tests.filter(t => String(t.quarter) === qFilter);
+    const listBox = document.getElementById('elw-tests-container');
+
+    if (!filtered.length) {
+      listBox.innerHTML = `<div class="elw-row-card" style="justify-content:center;color:var(--elw-muted);">
+        Tanlangan davr bo‘yicha test natijalari hali kiritilmagan.
+      </div>`;
+    } else {
+      listBox.innerHTML = filtered.map(t => `
+        <div class="elw-row-card">
+          <div>
+            <div style="font-weight:800;">${t.subject} — ${t.topic}</div>
+            <div style="font-size:12px;color:var(--elw-muted);">${t.quarter}-chorak • ${t.date}</div>
+          </div>
+          <div style="font-weight:900;color:${t.pct >= 70 ? '#10b981' : '#f59e0b'};">
+            ${t.score}/${t.total} (${t.pct}%)
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const qBox = document.getElementById('elw-quarters-breakdown');
+    qBox.innerHTML = ['1', '2', '3', '4'].map(qNum => {
+      const qTests = tests.filter(t => String(t.quarter) === qNum);
+      if (!qTests.length) {
+        return `<div class="elw-row-card">
+          <strong>${qNum}-chorak</strong>
+          <span style="color:var(--elw-muted);">Ma’lumot yo‘q</span>
+        </div>`;
+      }
+      const qAvg = Math.round(qTests.reduce((s, x) => s + x.pct, 0) / qTests.length);
+      return `<div class="elw-row-card">
+        <div>
+          <strong>${qNum}-chorak</strong>
+          <div style="font-size:12px;color:var(--elw-muted);">${qTests.length} ta test</div>
+        </div>
+        <span style="font-weight:800;color:#10b981;">O‘rtacha: ${qAvg}%</span>
+      </div>`;
+    }).join('');
+  }
+
+  function renderLogs() {
+    const logs = loadStore().logs;
+    const box = document.getElementById('elw-history-container');
+    if (!logs.length) {
+      box.innerHTML = `<div style="color:var(--elw-muted);font-size:13.5px;">Kirishlar tarixi bo‘sh.</div>`;
+      return;
+    }
+    box.innerHTML = logs.map(l => `
+      <div class="elw-row-card">
+        <div>
+          <strong>${l.name}</strong>
+          <span style="margin-left:8px;font-size:12px;color:var(--elw-muted);">${l.grade}</span>
+        </div>
+        <span style="font-size:12.5px;color:var(--elw-muted);">${l.time}</span>
+      </div>
+    `).join('');
+  }
+
+  let chosenGrade = '9-sinf';
+  document.querySelectorAll('#elw-grade-pills .elw-grade-pill').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#elw-grade-pills .elw-grade-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      chosenGrade = btn.dataset.grade;
+    };
+  });
+
+  let chosenColor = '#10b981';
+  document.querySelectorAll('#elw-color-row .elw-swatch').forEach(sw => {
+    sw.onclick = () => {
+      document.querySelectorAll('#elw-color-row .elw-swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      chosenColor = sw.dataset.c;
+    };
+  });
+
+  document.getElementById('elw-create-btn').onclick = () => {
+    const firstName = document.getElementById('elw-in-first').value.trim();
+    const lastName = document.getElementById('elw-in-last').value.trim();
+    const pin = document.getElementById('elw-in-pin').value.trim();
+    const err = document.getElementById('elw-auth-err');
+
+    if (!firstName || !lastName) {
+      err.textContent = 'Iltimos, ismingiz va familiyangizni kiriting.';
+      err.style.display = 'block';
+      return;
+    }
+    if (pin && !/^\d{4}$/.test(pin)) {
+      err.textContent = 'PIN-kod aniq 4 ta raqamdan iborat bo‘lishi kerak.';
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+
+    const user = {
+      id: 'stu_' + Date.now(),
+      firstName, lastName,
+      grade: chosenGrade,
+      pin: pin || '',
+      color: chosenColor,
+      coins: 15,
+      streak: 1,
+      lastVisitDay: todayISO(),
+      visits: 0,
+      tests: [],
+      tasksDone: {},
+      pathMap: {}
+    };
+    localStorage.setItem(ACTIVE_KEY, user.id);
+    recordVisit(user);
+    document.getElementById('elw-welcome-screen').classList.remove('open');
+    syncBannerStrip();
+  };
+
+  document.getElementById('elw-guest-btn').onclick = () => {
+    document.getElementById('elw-welcome-screen').classList.remove('open');
+    syncBannerStrip();
+  };
+
+  document.getElementById('elw-close-cab-btn').onclick = () => {
+    document.getElementById('elw-cabinet-page').classList.remove('open');
+  };
+
+  document.getElementById('elw-switch-account-btn').onclick = () => {
+    localStorage.removeItem(ACTIVE_KEY);
+    document.getElementById('elw-cabinet-page').classList.remove('open');
+    syncBannerStrip();
+    openWelcomeScreen();
+  };
+
+  document.querySelectorAll('#elw-cab-subtabs .elw-subtab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('#elw-cab-subtabs .elw-subtab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const v = tab.dataset.view;
+      document.getElementById('elw-view-analytics').style.display = v === 'analytics' ? 'grid' : 'none';
+      document.getElementById('elw-view-history').style.display = v === 'history' ? 'block' : 'none';
+      document.getElementById('elw-view-settings').style.display = v === 'settings' ? 'block' : 'none';
+    };
+  });
+
+  document.getElementById('elw-q-select').onchange = () => {
+    const u = window.EduLabStore.getCurrentUser();
+    if (u) renderAnalytics(u);
+  };
+
+  document.getElementById('elw-save-settings-btn').onclick = () => {
+    const fn = document.getElementById('elw-edit-first').value.trim();
+    const ln = document.getElementById('elw-edit-last').value.trim();
+    const gr = document.getElementById('elw-edit-grade').value;
+    const pin = document.getElementById('elw-edit-pin').value.trim();
+    if (!fn || !ln) return alert('Ism va familiya bo‘sh bo‘lmasin.');
+    if (pin && !/^\d{4}$/.test(pin)) return alert('PIN-kod 4 ta raqam bo‘lishi kerak.');
+
+    window.EduLabStore.mutateCurrentUser(u => {
+      u.firstName = fn; u.lastName = ln; u.grade = gr;
+      if (pin) u.pin = pin;
+    });
+    openCabinetPage();
+    alert('Ma’lumotlar saqlandi!');
+  };
+
+  syncBannerStrip();
+  if (!window.EduLabStore.getCurrentUser()) {
+    openWelcomeScreen();
+  }
+})();
+</script>
+<script>
+(function() {
+  // O'ng yuqori burchakda qolib ketgan eski fixed kapsula va mavzu tugmasiga yopishgan elementlarni tozalash
+  function cleanTopRightOverlap() {
+    const pill = document.getElementById('el-profile-pill');
+    if (pill) pill.remove();
+
+    document.querySelectorAll('body > div, body > span, body > button').forEach(el => {
+      if (el.id && el.id.startsWith('elw-')) return;
+      const st = getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      if (
+        (st.position === 'fixed' || st.position === 'sticky') &&
+        rect.top < 70 &&
+        rect.right > window.innerWidth - 260 &&
+        !el.textContent.includes('Zumrad')
+      ) {
+        el.remove();
+      }
+    });
+  }
+
+  cleanTopRightOverlap();
+  setTimeout(cleanTopRightOverlap, 300);
+  setTimeout(cleanTopRightOverlap, 1000);
+})();
+</script>
+<!-- ==================== EDULAB MODULE 2 (CLEAN, REAL-ACTION DAILY TASKS) ==================== -->
+<style>
+  #elw-tasks-clean-wrap {
+    max-width: 1120px;
+    margin: 22px auto 0 auto;
+    padding: 0 24px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .elw-tclean-card {
+    background: var(--elw-surface, #ffffff);
+    border: 1px solid var(--elw-border, rgba(15, 23, 42, 0.12));
+    border-radius: 22px;
+    padding: 20px 24px;
+    box-shadow: var(--elw-shadow, 0 14px 34px rgba(15, 23, 42, 0.06));
+    color: var(--elw-text, #0f172a);
+  }
+  .elw-tclean-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .elw-tclean-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .elw-tclean-sub {
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--elw-muted, #64748b);
+  }
+  .elw-tclean-badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--elw-green-soft, rgba(16, 185, 129, 0.14));
+    color: #047857;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  [data-theme="dark"] .elw-tclean-badge {
+    color: #34d399;
+  }
+  .elw-tclean-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    background: var(--elw-soft, #f1f5f9);
+    margin-bottom: 9px;
+  }
+  .elw-tclean-row:last-child {
+    margin-bottom: 0;
+  }
+  .elw-tclean-row.completed {
+    background: rgba(16, 185, 129, 0.10);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+  }
+  .elw-tclean-status {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(100, 116, 139, 0.14);
+    color: var(--elw-muted, #475569);
+  }
+  .elw-tclean-row.completed .elw-tclean-status {
+    background: rgba(16, 185, 129, 0.18);
+    color: #047857;
+  }
+  [data-theme="dark"] .elw-tclean-row.completed .elw-tclean-status {
+    color: #34d399;
+  }
+</style>
+
+<script>
+(function() {
+  function getTodayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function evaluateTasks(user) {
+    if (!user) {
+      return [
+        { id: 'login', title: 'Shaxsiy o‘quvchi profiliga kirish', desc: 'Profil tanlang yoki yarating', done: false },
+        { id: 'test', title: 'Kamida 1 ta test natijasini qayd etish', desc: 'Test yakunlanganda avtomatik hisoblanadi', done: false },
+        { id: 'streak', title: 'Kunlik faollik seriyasini saqlash', desc: 'Tizimga kirish orqali yangilanadi', done: false }
+      ];
+    }
+
+    const today = getTodayStr();
+    const todayTests = (user.tests || []).filter(t => t.date && t.date.startsWith(today));
+    const hasAnyTest = (user.tests || []).length > 0;
+
+    return [
+      {
+        id: 'profile_active',
+        title: 'Shaxsiy profil faol holatda',
+        desc: `${user.firstName} ${user.lastName} (${user.grade})`,
+        done: true
+      },
+      {
+        id: 'test_done',
+        title: 'Test mashqini bajarish',
+        desc: todayTests.length > 0
+          ? `Bugun ${todayTests.length} ta test qayd etildi`
+          : hasAnyTest
+            ? `Jami ${(user.tests || []).length} ta test saqlangan`
+            : 'Hali test natijasi kiritilmagan',
+        done: hasAnyTest
+      },
+      {
+        id: 'streak_alive',
+        title: 'Kunlik faollik seriyasi (Streak)',
+        desc: `Hozirgi seriya: ${user.streak || 1} kun • Coin: ${user.coins || 0}`,
+        done: (user.streak || 1) >= 1
+      }
+    ];
+  }
+
+  function renderCleanTasks() {
+    if (!window.EduLabStore) return;
+    let wrap = document.getElementById('elw-tasks-clean-wrap');
+
+    if (!wrap) {
+      const headings = Array.from(document.querySelectorAll('h1, h2, h3'));
+      const targetHeading = headings.find(h =>
+        h.textContent && (h.textContent.includes('fanlari ro‘yxati') || h.textContent.includes('Xush kelibsiz'))
+      );
+
+      wrap = document.createElement('div');
+      wrap.id = 'elw-tasks-clean-wrap';
+      wrap.innerHTML = `
+        <div class="elw-tclean-card">
+          <div class="elw-tclean-top">
+            <div>
+              <h3 class="elw-tclean-title">Bugungi o‘quv holati</h3>
+              <div class="elw-tclean-sub" id="elw-tclean-sub">Haqiqiy natija va faollikka asoslangan ko‘rsatkichlar</div>
+            </div>
+            <span class="elw-tclean-badge" id="elw-tclean-count">0 / 3</span>
+          </div>
+          <div id="elw-tclean-items"></div>
+        </div>
+      `;
+
+      if (targetHeading && targetHeading.parentNode) {
+        targetHeading.parentNode.insertBefore(wrap, targetHeading);
+      } else {
+        document.body.appendChild(wrap);
+      }
+    }
+
+    const user = window.EduLabStore.getCurrentUser();
+    const items = evaluateTasks(user);
+    const doneCount = items.filter(i => i.done).length;
+
+    const countEl = document.getElementById('elw-tclean-count');
+    const subEl = document.getElementById('elw-tclean-sub');
+    const listEl = document.getElementById('elw-tclean-items');
+
+    if (countEl) countEl.textContent = `${doneCount} / ${items.length} bajarildi`;
+    if (subEl) {
+      subEl.textContent = user
+        ? `${user.firstName} ${user.lastName} • ${user.coins || 0} Coin • ${user.streak || 1} kunlik seriya`
+        : 'Shaxsiy natijalarni ko‘rish uchun profilingizga kiring';
+    }
+    if (listEl) {
+      listEl.innerHTML = items.map(item => `
+        <div class="elw-tclean-row ${item.done ? 'completed' : ''}">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">${item.title}</div>
+            <div style="font-size:12px;color:var(--elw-muted,#64748b);margin-top:2px;">${item.desc}</div>
+          </div>
+          <span class="elw-tclean-status">${item.done ? 'Bajarilgan' : 'Kutilmoqda'}</span>
+        </div>
+      `).join('');
+    }
+  }
+
+  renderCleanTasks();
+  setInterval(renderCleanTasks, 1500);
+})();
+</script>
+<!-- ==================== EDULAB CLEAN SYSTEM: ROLE FILTER, STRICT COIN & NO OVERLAP ==================== -->
+<style>
+  /* Keraksiz rejim satrlari va tugmalarini yashirish */
+  .el-hide-unwanted {
+    display: none !important;
+  }
+
+  /* O'quvchi rejimida ustozga oid bo'limlarni yashirish */
+  body[data-el-role="student"] [href*="ustoz"],
+  body[data-el-role="student"] [href*="metodik"],
+  body[data-el-role="student"] [href*="samaradorlik"],
+  body[data-el-role="student"] [data-section*="ustoz"],
+  body[data-el-role="student"] [data-section*="metodik"],
+  body[data-el-role="student"] [data-section*="samaradorlik"] {
+    display: none !important;
+  }
+</style>
+
+<script>
+(function() {
+  const DB_KEY = 'edulab_v3_store';
+  const ACTIVE_KEY = 'edulab_v3_active_id';
+
+  function loadStore() {
+    try {
+      const d = JSON.parse(localStorage.getItem(DB_KEY));
+      if (d && d.users && Array.isArray(d.logs)) return d;
+    } catch (e) {}
+    return { users: {}, logs: [] };
+  }
+
+  function saveStore(d) {
+    localStorage.setItem(DB_KEY, JSON.stringify(d));
+  }
+
+  function getActiveId() {
+    return localStorage.getItem(ACTIVE_KEY) || '';
+  }
+
+  function nowFormatted() {
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} • ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+
+  function autoQuarter() {
+    const m = new Date().getMonth() + 1;
+    if (m === 9 || m === 10) return '1';
+    if (m === 11 || m === 12) return '2';
+    if (m >= 1 && m <= 3) return '3';
+    return '4';
+  }
+
+  // 1. Rasmdagi "Talaba • Pedagog" va "Talaba rejimi: ..." ni tozalash
+  function cleanUnwantedElements() {
+    document.querySelectorAll('button, a, div, p, span').forEach(el => {
+      if (el.id && el.id.startsWith('elw-')) return;
+      const txt = (el.textContent || '').trim();
+      if (
+        txt.startsWith('Talaba rejimi:') ||
+        (txt === 'Talaba' && el.nextElementSibling && (el.nextElementSibling.textContent || '').trim() === 'Pedagog') ||
+        (txt === 'Pedagog' && el.previousElementSibling && (el.previousElementSibling.textContent || '').trim() === 'Talaba')
+      ) {
+        const container = el.closest('div') || el;
+        if (!container.querySelector('h1, h2, h3')) {
+          container.classList.add('el-hide-unwanted');
+        }
+      }
+    });
+  }
+
+  // 2. O'quvchi (8-9-sinf) kirganda ustoz elementlarini yashirish
+  function applyRoleVisibility(user) {
+    const isTeacher = user && user.grade === 'Ustoz';
+    document.body.setAttribute('data-el-role', isTeacher ? 'teacher' : 'student');
+
+    const teacherKeywords = ['Ustoz rejimi', 'Metodik qo‘llanma', 'Samaradorlik tahlili', 'Pedagog'];
+    document.querySelectorAll('a, button, div, span, li').forEach(el => {
+      if (el.id && el.id.startsWith('elw-')) return;
+      const t = (el.textContent || '').trim();
+      if (!t || t.length > 45) return;
+      const matchesTeacher = teacherKeywords.some(k => t.includes(k));
+      if (matchesTeacher && el.children.length === 0) {
+        const target = el.closest('a, button, li, [class*="card"], [class*="item"]') || el;
+        if (!isTeacher) {
+          target.classList.add('el-hide-unwanted');
+        } else {
+          target.classList.remove('el-hide-unwanted');
+        }
+      }
+    });
+  }
+
+  // 3. Qiyinlashtirilgan Coin tizimi (faqat yuqori natija va o'sish uchun)
+  function calcStrictCoinReward(user, subject, topic, pct) {
+    // 85% dan past natijaga Coin berilmaydi
+    if (pct < 85) return 0;
+
+    const key = `${(subject || '').toLowerCase()}__${(topic || '').toLowerCase()}`;
+    const bestMap = user.bestScores || {};
+    const prevBest = bestMap[key] || 0;
+
+    // Oldingi eng yaxshi natijadan kamida 5% yuqori bo'lmasa qayta coin bermaydi
+    if (pct < prevBest + 5 && prevBest > 0) return 0;
+
+    bestMap[key] = Math.max(prevBest, pct);
+    user.bestScores = bestMap;
+
+    if (pct >= 95) return 4;
+    return 2; // 85% - 94% oralig'ida
+  }
+
+  // Mavjud EduLabStore ni yangilash yoki yaratish
+  const baseStore = window.EduLabStore || {};
+  window.EduLabStore = {
+    ...baseStore,
+    getCurrentUser() {
+      const db = loadStore(), id = getActiveId();
+      return id && db.users[id] ? db.users[id] : null;
+    },
+    getAllUsers() {
+      return Object.values(loadStore().users);
+    },
+    mutateCurrentUser(fn) {
+      const db = loadStore(), id = getActiveId();
+      if (!id || !db.users[id]) return null;
+      fn(db.users[id]);
+      saveStore(db);
+      applyRoleVisibility(db.users[id]);
+      if (typeof baseStore.mutateCurrentUser === 'function') {
+        // Sinxronlash uchun sahifadagi ko'rsatkichlarni yangilash
+        refreshBannerAndStats(db.users[id]);
+      }
+      return db.users[id];
+    },
+    addTestResult({ subject, topic, score, total, quarter }) {
+      return this.mutateCurrentUser(u => {
+        const safeTotal = Math.max(1, Number(total) || 1);
+        const safeScore = Math.max(0, Math.min(safeTotal, Number(score) || 0));
+        const pct = Math.round((safeScore / safeTotal) * 100);
+        const earned = calcStrictCoinReward(u, subject, topic, pct);
+
+        u.coins = (u.coins || 0) + earned;
+        u.tests = u.tests || [];
+        u.tests.unshift({
+          id: 'test_' + Date.now(),
+          subject: subject || 'Didaktik mashq',
+          topic: topic || 'Sinov',
+          score: safeScore,
+          total: safeTotal,
+          pct,
+          earnedCoins: earned,
+          quarter: String(quarter || autoQuarter()),
+          date: nowFormatted()
+        });
+      });
+    },
+    // Didaktik o'yin yoki mashq tugaganda chaqiriladigan yagona funksiya
+    recordActivityScore(subject, topic, score, total, quarter) {
+      return this.addTestResult({ subject, topic, score, total, quarter });
+    }
+  };
+
+  function refreshBannerAndStats(user) {
+    if (!user) return;
+    const bTitle = document.getElementById('elw-b-title');
+    const bSub = document.getElementById('elw-b-sub');
+    const bCoins = document.getElementById('elw-b-coins');
+    const bStreak = document.getElementById('elw-b-streak');
+    if (bTitle) bTitle.textContent = `Salom, ${user.firstName} ${user.lastName}!`;
+    if (bSub) bSub.textContent = `${user.grade} • ${(user.tests || []).length} ta natija`;
+    if (bCoins) bCoins.textContent = `🪙 ${user.coins || 0} Coin`;
+    if (bStreak) bStreak.textContent = `🔥 ${user.streak || 1} kun`;
+
+    const kpiCoins = document.getElementById('elw-kpi-coins');
+    const kpiTests = document.getElementById('elw-kpi-tests');
+    if (kpiCoins) kpiCoins.textContent = `🪙 ${user.coins || 0}`;
+    if (kpiTests) kpiTests.textContent = (user.tests || []).length;
+  }
+
+  // Sahifa yuklanganda va o'zgarishlarda tekshirib turish
+  function runGuards() {
+    cleanUnwantedElements();
+    applyRoleVisibility(window.EduLabStore.getCurrentUser());
+  }
+
+  runGuards();
+  const observer = new MutationObserver(runGuards);
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<script>
+(function() {
+  function hideTalabaBtn() {
+    document.querySelectorAll('button, a, span, div').forEach(el => {
+      if (el.id && el.id.startsWith('elw-')) return;
+      if (el.children.length > 2) return;
+      const t = (el.textContent || '').trim();
+      if (t.includes('Talaba') && t.length <= 20) {
+        const btn = el.closest('button, a') || el;
+        btn.style.setProperty('display', 'none', 'important');
+      }
+    });
+  }
+
+  function addCoinToActiveProfile(earned, gameTitle, scoreLabel) {
+    if (!earned || earned <= 0) return;
+    const keys = ['edulab_v3_store', 'edulab_v2_database'];
+    const idKeys = ['edulab_v3_active_id', 'edulab_v2_active_user'];
+
+    for (let i = 0; i < keys.length; i++) {
+      try {
+        const db = JSON.parse(localStorage.getItem(keys[i]));
+        const activeId = localStorage.getItem(idKeys[i]);
+        if (db && db.users && activeId && db.users[activeId]) {
+          const u = db.users[activeId];
+          u.coins = (Number(u.coins) || 0) + Number(earned);
+          u.tests = u.tests || [];
+          u.tests.unshift({
+            id: 'game_' + Date.now(),
+            subject: 'Didaktik o‘yin',
+            topic: gameTitle || 'Mashq',
+            score: scoreLabel || 'Bajarildi',
+            earnedCoins: Number(earned),
+            date: new Date().toLocaleString('uz-UZ')
+          });
+          localStorage.setItem(keys[i], JSON.stringify(db));
+
+          const bCoins = document.getElementById('elw-b-coins');
+          const kpiCoins = document.getElementById('elw-kpi-coins');
+          if (bCoins) bCoins.textContent = `🪙 ${u.coins} Coin`;
+          if (kpiCoins) kpiCoins.textContent = `🪙 ${u.coins}`;
+          break;
+        }
+      } catch (e) {}
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button, a');
+    if (!btn) return;
+    const label = (btn.textContent || '').toLowerCase();
+    if (!/(yakun|tekshir|natija|tugat|finish|submit)/.test(label)) return;
+
+    const box = btn.closest('[class*="game"], [class*="quiz"], [class*="didaktik"], [id*="game"], [id*="quiz"], [id*="didaktik"]') || btn.parentElement;
+    if (!box) return;
+
+    setTimeout(() => {
+      const txt = box.innerText || '';
+      const pctMatch = txt.match(/(\d{1,3})\s*%/);
+      const fracMatch = txt.match(/(\d+)\s*\/\s*(\d+)/);
+      let pct = 100;
+      let scoreLabel = 'Bajarildi';
+
+      if (pctMatch) {
+        pct = Number(pctMatch[1]);
+        scoreLabel = pct + '%';
+      } else if (fracMatch && Number(fracMatch[2]) > 0) {
+        pct = Math.round((Number(fracMatch[1]) / Number(fracMatch[2])) * 100);
+        scoreLabel = `${fracMatch[1]}/${fracMatch[2]} (${pct}%)`;
+      }
+
+      if (pct >= 85) {
+        const reward = pct >= 95 ? 4 : 2;
+        const title = (box.querySelector('h1, h2, h3, h4')?.textContent || 'Didaktik o‘yin').trim();
+        addCoinToActiveProfile(reward, title, scoreLabel);
+      }
+    }, 60);
+  }, true);
+
+  hideTalabaBtn();
+  new MutationObserver(hideTalabaBtn).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<style>
+  #elx-launch-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9970;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.32);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  #elx-launch-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(37, 99, 235, 0.4);
+  }
+
+  #elx-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(4px);
+    padding: 20px;
+    overflow-y: auto;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #elx-modal-backdrop.open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .elx-dialog {
+    width: 100%;
+    max-width: 780px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    border: 1px solid #e2e8f0;
+    box-sizing: border-box;
+  }
+  [data-theme="dark"] .elx-dialog {
+    background: #111827;
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .elx-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .elx-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .elx-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(148, 163, 184, 0.12);
+    color: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .elx-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 5px;
+    border-radius: 15px;
+    background: rgba(148, 163, 184, 0.14);
+    margin-bottom: 18px;
+  }
+  .elx-tab {
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0.75;
+  }
+  .elx-tab.active {
+    background: #2563eb;
+    color: #ffffff;
+    opacity: 1;
+  }
+
+  .elx-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .elx-stat-box {
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    text-align: center;
+  }
+  .elx-stat-lbl {
+    font-size: 11.5px;
+    opacity: 0.75;
+    margin-bottom: 4px;
+  }
+  .elx-stat-val {
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .elx-shop-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #ffffff;
+    margin-bottom: 14px;
+  }
+
+  .elx-card-box {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    margin-bottom: 14px;
+  }
+
+  .elx-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 118px;
+    padding-top: 10px;
+  }
+  .elx-bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 5px;
+  }
+  .elx-bar-track {
+    width: 100%;
+    max-width: 28px;
+    height: 76px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .elx-bar-fill {
+    width: 100%;
+    border-radius: 8px 8px 4px 4px;
+    background: linear-gradient(180deg, #60a5fa, #2563eb);
+    transition: height 0.25s ease;
+  }
+  .elx-bar-fill.today {
+    background: linear-gradient(180deg, #fbbf24, #f59e0b);
+  }
+
+  .elx-prog-row {
+    margin-bottom: 10px;
+  }
+  .elx-prog-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    margin-bottom: 5px;
+  }
+  .elx-prog-track {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+  }
+  .elx-prog-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #2563eb;
+  }
+
+  .elx-leader-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 15px;
+    background: rgba(148, 163, 184, 0.09);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    margin-bottom: 8px;
+  }
+  .elx-leader-item.me {
+    border-color: #2563eb;
+    background: rgba(37, 99, 235, 0.1);
+  }
+
+  .elx-road-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 24px 16px 32px;
+    background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 55%, #f0f9ff 100%);
+    border: 1px solid rgba(59, 130, 246, 0.18);
+  }
+  [data-theme="dark"] .elx-road-wrap {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    border-color: rgba(148, 163, 184, 0.2);
+  }
+  .elx-road-canvas {
+    position: relative;
+    max-width: 440px;
+    height: 610px;
+    margin: 0 auto;
+  }
+  .elx-road-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .elx-cloud {
+    position: absolute;
+    font-size: 32px;
+    opacity: 0.72;
+    pointer-events: none;
+    z-index: 0;
+    filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.08));
+  }
+  .elx-deco {
+    position: absolute;
+    font-size: 30px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .elx-map-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .elx-ring {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+    transition: transform 0.2s ease;
+  }
+  .elx-map-node:hover .elx-ring { transform: scale(1.06); }
+  .elx-ring.current {
+    width: 78px;
+    height: 78px;
+    animation: elxPulse 2s infinite;
+  }
+  @keyframes elxPulse {
+    0%, 100% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.2), 0 12px 24px rgba(37, 99, 235, 0.32); }
+    50% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0.08), 0 16px 30px rgba(37, 99, 235, 0.42); }
+  }
+  .elx-ring-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 13px;
+  }
+  .elx-ring.current .elx-ring-inner {
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+  }
+  .elx-ring.locked .elx-ring-inner {
+    background: #f1f5f9;
+    color: #64748b;
+  }
+  .elx-day-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    white-space: nowrap;
+  }
+  .elx-day-pill.current {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .elx-here-bubble {
+    position: absolute;
+    right: calc(100% + 14px);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.25);
+  }
+  .elx-here-bubble.right-side {
+    right: auto;
+    left: calc(100% + 14px);
+  }
+</style>
+
+<button type="button" id="elx-launch-btn" title="Progress, Reyting va Yo‘l xaritasi">
+  <span>📊</span>
+  <span>Progress &amp; Reyting</span>
+</button>
+
+<div id="elx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="elx-modal-title">
+  <div class="elx-dialog">
+    <div class="elx-head">
+      <h3 class="elx-title" id="elx-modal-title">O‘quv markazi</h3>
+      <button type="button" class="elx-close" id="elx-close-btn" aria-label="Yopish">✕</button>
+    </div>
+
+    <div class="elx-tabs" id="elx-tabs">
+      <button type="button" class="elx-tab active" data-elxtab="progress">📈 Progress</button>
+      <button type="button" class="elx-tab" data-elxtab="rating">🏆 Reyting</button>
+      <button type="button" class="elx-tab" data-elxtab="roadmap">🗺️ Yo‘l xaritasi</button>
+    </div>
+
+    <div id="elx-view-progress"></div>
+    <div id="elx-view-rating" style="display:none;"></div>
+    <div id="elx-view-roadmap" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORE_KEYS = ['edulab_v3_store', 'edulab_v2_database'];
+  const ACTIVE_KEYS = ['edulab_v3_active_id', 'edulab_v2_active_user'];
+
+  function getEduLabSnapshot() {
+    let users = [];
+    let activeUser = null;
+
+    if (window.EduLabStore && typeof window.EduLabStore.getCurrentUser === 'function') {
+      activeUser = window.EduLabStore.getCurrentUser();
+    }
+    if (window.EduLabStore && typeof window.EduLabStore.getAllUsers === 'function') {
+      users = window.EduLabStore.getAllUsers() || [];
+    }
+
+    for (let i = 0; i < STORE_KEYS.length; i++) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORE_KEYS[i]));
+        const activeId = localStorage.getItem(ACTIVE_KEYS[i]);
+        if (raw && raw.users && typeof raw.users === 'object') {
+          const list = Object.values(raw.users);
+          if (list.length > users.length) users = list;
+          if (!activeUser && activeId && raw.users[activeId]) {
+            activeUser = raw.users[activeId];
+          }
+        }
+      } catch (e) {}
+    }
+
+    const fallbackUser = {
+      id: 'guest_local',
+      firstName: 'O‘quvchi',
+      lastName: '',
+      coins: 0,
+      streak: 1,
+      tests: []
+    };
+
+    const current = activeUser || users[0] || fallbackUser;
+    const all = users.length ? users : [current];
+
+    const sorted = all.slice().sort((a, b) => (Number(b.coins) || 0) - (Number(a.coins) || 0));
+    const rankIndex = sorted.findIndex(u => u.id && current.id ? u.id === current.id : u === current);
+    const rank = rankIndex >= 0 ? rankIndex + 1 : 1;
+
+    return { current, sorted, rank };
+  }
+
+  function renderProgressTab(current, rank) {
+    const coins = Number(current.coins) || 0;
+    const streak = Number(current.streak) || 1;
+    const tests = Array.isArray(current.tests) ? current.tests : [];
+    const avgPct = tests.length
+      ? Math.round(tests.reduce((sum, t) => sum + (Number(t.pct) || 0), 0) / tests.length)
+      : 0;
+
+    const days = ['Du', 'Se', 'Cho', 'Pa', 'Ju', 'Sha', 'Ya'];
+    const dayTotals = [0, 0, 0, 0, 0, 0, 0];
+
+    tests.forEach((t, idx) => {
+      const val = Number(t.earnedCoins) > 0
+        ? Number(t.earnedCoins)
+        : Math.max(1, Math.round((Number(t.pct) || 0) / 25));
+      dayTotals[idx % 7] += val;
+    });
+
+    if (dayTotals[6] === 0 && coins > 0) {
+      dayTotals[6] = Math.min(coins, 20);
+    }
+
+    const maxBar = Math.max(5, ...dayTotals);
+    const barsHtml = days.map((label, idx) => {
+      const amount = dayTotals[idx];
+      const heightPx = Math.max(6, Math.round((amount / maxBar) * 72));
+      const isToday = idx === 6;
+      return `
+        <div class="elx-bar-col">
+          <span style="font-size:11px;font-weight:700;">${amount}</span>
+          <div class="elx-bar-track">
+            <div class="elx-bar-fill ${isToday ? 'today' : ''}" style="height:${heightPx}px;"></div>
+          </div>
+          <span style="font-size:11px;font-weight:700;opacity:0.75;">${label}</span>
+        </div>
+      `;
+    }).join('');
+
+    const completedCount = tests.length;
+    const goalTarget = Math.max(5, completedCount);
+    const goalPct = Math.min(100, Math.round((completedCount / goalTarget) * 100));
+
+    document.getElementById('elx-view-progress').innerHTML = `
+      <div class="elx-stats-row">
+        <div class="elx-stat-box">
+          <div class="elx-stat-lbl">Coinlar</div>
+          <div class="elx-stat-val">🪙 ${coins}</div>
+        </div>
+        <div class="elx-stat-box">
+          <div class="elx-stat-lbl">Streak</div>
+          <div class="elx-stat-val">🔥 ${streak}</div>
+        </div>
+        <div class="elx-stat-box">
+          <div class="elx-stat-lbl">Reyting</div>
+          <div class="elx-stat-val">🏆 #${rank}</div>
+        </div>
+      </div>
+
+      <div class="elx-shop-banner">
+        <div>
+          <div style="font-weight:800;font-size:14px;">
+            Coin Shop
+            <span style="font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.25);margin-left:6px;">TEZ KUNDA</span>
+          </div>
+          <div style="font-size:12px;opacity:0.95;margin-top:2px;">
+            Yig‘ilgan coinlar profilingizda avtomatik saqlanadi
+          </div>
+        </div>
+        <div style="padding:6px 11px;border-radius:12px;background:rgba(255,255,255,0.22);font-weight:800;font-size:12.5px;">
+          🪙 ${coins}
+        </div>
+      </div>
+
+      <div class="elx-card-box">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:4px;">Haftalik faollik (coin)</div>
+        <div class="elx-bars">${barsHtml}</div>
+      </div>
+
+      <div class="elx-card-box" style="margin-bottom:0;">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:10px;">Natijalar</div>
+
+        <div class="elx-prog-row">
+          <div class="elx-prog-top">
+            <span>Bajarilgan topshiriqlar</span>
+            <strong>${completedCount} ta</strong>
+          </div>
+          <div class="elx-prog-track">
+            <div class="elx-prog-fill" style="width:${goalPct}%;"></div>
+          </div>
+        </div>
+
+        <div class="elx-prog-row" style="margin-bottom:0;">
+          <div class="elx-prog-top">
+            <span>O‘rtacha ko‘rsatkich</span>
+            <strong>${avgPct}%</strong>
+          </div>
+          <div class="elx-prog-track">
+            <div class="elx-prog-fill" style="width:${Math.min(100, avgPct)}%;"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderRatingTab(sorted, current) {
+    const medals = ['🥇', '🥈', '🥉'];
+    const palette = ['#7c3aed', '#10b981', '#ec4899', '#f59e0b', '#2563eb'];
+
+    const rows = sorted.map((user, idx) => {
+      const isMe = Boolean(user.id && current.id && user.id === current.id);
+      const first = user.firstName || 'O‘quvchi';
+      const lastInit = user.lastName ? ` ${user.lastName[0]}.` : '';
+      const initials = ((first[0] || '') + (user.lastName ? user.lastName[0] : (first[1] || ''))).toUpperCase();
+      const avatarBg = user.color || palette[idx % palette.length];
+      const posBadge = idx < 3 ? medals[idx] : String(idx + 1);
+
+      return `
+        <div class="elx-leader-item ${isMe ? 'me' : ''}">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span style="width:22px;text-align:center;font-weight:800;font-size:13px;">${posBadge}</span>
+            <div style="width:36px;height:36px;border-radius:12px;background:${avatarBg};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;">
+              ${initials}
+            </div>
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                ${first}${lastInit} ${isMe ? '(Siz)' : ''}
+              </div>
+              <div style="font-size:11.5px;opacity:0.7;">
+                ${user.grade || 'O‘quvchi'} • 🔥 ${Number(user.streak) || 1} kun
+              </div>
+            </div>
+          </div>
+          <span style="padding:5px 10px;border-radius:999px;background:rgba(245,158,11,0.18);color:#d97706;font-weight:800;font-size:12px;white-space:nowrap;">
+            🪙 ${Number(user.coins) || 0}
+          </span>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('elx-view-rating').innerHTML = `
+      <div class="elx-card-box" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="font-size:14px;">🏆 Reyting jadvali</strong>
+          <span style="font-size:12px;opacity:0.7;">${sorted.length} ta ishtirokchi</span>
+        </div>
+        ${rows}
+      </div>
+    `;
+  }
+
+  function renderRoadmapTab(current) {
+    const tests = Array.isArray(current.tests) ? current.tests : [];
+    const latestPct = tests.length ? Math.min(100, Math.max(0, Number(tests[0].pct) || 0)) : 0;
+    const streak = Number(current.streak) || 1;
+    const unlockedDays = Math.min(7, Math.max(1, streak + (tests.length > 0 ? 1 : 0)));
+
+    const positions = [
+      { day: 1, x: 26, y: 11 },
+      { day: 2, x: 70, y: 24 },
+      { day: 3, x: 30, y: 38 },
+      { day: 4, x: 72, y: 52 },
+      { day: 5, x: 28, y: 66 },
+      { day: 6, x: 70, y: 80 },
+      { day: 7, x: 46, y: 92 }
+    ];
+
+    const nodesHtml = positions.map((p, index) => {
+      const isCurrent = p.day === unlockedDays && p.day < 7;
+      const isLocked = p.day > unlockedDays;
+      const isDone = p.day < unlockedDays || (p.day === 7 && latestPct >= 85);
+
+      let pctVal = 0;
+      if (isDone) pctVal = 100;
+      else if (isCurrent) pctVal = latestPct || 40;
+      else if (tests[index]) pctVal = Math.min(100, Number(tests[index].pct) || 0);
+
+      const deg = Math.round((pctVal / 100) * 360);
+      const ringBg = isLocked
+        ? '#cbd5e1'
+        : isCurrent
+          ? `conic-gradient(#fbbf24 0deg ${deg}deg, #bfdbfe ${deg}deg 360deg)`
+          : `conic-gradient(#f59e0b 0deg ${deg}deg, #e2e8f0 ${deg}deg 360deg)`;
+
+      const bubbleSide = p.x > 50 ? '' : 'right-side';
+      const hereBubble = isCurrent
+        ? `<div class="elx-here-bubble ${bubbleSide}"><span>🤖</span><span>Bugun shu<br>yerdamiz!</span></div>`
+        : '';
+
+      return `
+        <div class="elx-map-node" style="left:${p.x}%;top:${p.y}%;">
+          ${hereBubble}
+          <div class="elx-ring ${isCurrent ? 'current' : isLocked ? 'locked' : 'done'}" style="background:${ringBg};">
+            <div class="elx-ring-inner">${isLocked ? '🔒' : pctVal + '%'}</div>
+          </div>
+          <span class="elx-day-pill ${isCurrent ? 'current' : ''}">
+            Day ${p.day}${isCurrent ? ' • Bugun' : ''}
+          </span>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('elx-view-roadmap').innerHTML = `
+      <div class="elx-card-box" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14.5px;">🗺️ 7 kunlik o‘quv yo‘li</strong>
+          <span style="font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(37,99,235,0.14);color:#2563eb;font-weight:700;">
+            Streak: ${streak} kun • Oxirgi: ${latestPct}%
+          </span>
+        </div>
+
+        <div class="elx-road-wrap">
+          <div class="elx-road-canvas">
+            <span class="elx-cloud" style="left:6%;top:22%;">☁️</span>
+            <span class="elx-cloud" style="right:4%;top:36%;">☁️</span>
+            <span class="elx-cloud" style="left:8%;top:72%;">☁️</span>
+            <span class="elx-deco" style="right:8%;top:10%;">🌳</span>
+            <span class="elx-deco" style="left:6%;top:50%;">🌲</span>
+            <span class="elx-deco" style="right:6%;bottom:4%;">⛰️</span>
+
+            <svg class="elx-road-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path
+                d="M 26 11 C 50 11, 70 15, 70 24 C 70 33, 30 29, 30 38 C 30 47, 72 43, 72 52 C 72 61, 28 57, 28 66 C 28 75, 70 71, 70 80 C 70 88, 56 90, 46 92"
+                fill="none"
+                stroke="#94a3b8"
+                stroke-width="1.35"
+                stroke-dasharray="2.4 2.2"
+                stroke-linecap="round"
+                opacity="0.7"
+              />
+            </svg>
+
+            ${nodesHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function refreshModalData() {
+    const { current, sorted, rank } = getEduLabSnapshot();
+    renderProgressTab(current, rank);
+    renderRatingTab(sorted, current);
+    renderRoadmapTab(current);
+  }
+
+  function openModal() {
+    refreshModalData();
+    document.getElementById('elx-modal-backdrop').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('elx-modal-backdrop').classList.remove('open');
+  }
+
+  document.getElementById('elx-launch-btn').addEventListener('click', openModal);
+  document.getElementById('elx-close-btn').addEventListener('click', closeModal);
+
+  document.getElementById('elx-modal-backdrop').addEventListener('click', (e) => {
+    if (e.target.id === 'elx-modal-backdrop') closeModal();
+  });
+
+  document.querySelectorAll('#elx-tabs .elx-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#elx-tabs .elx-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.getAttribute('data-elxtab');
+      document.getElementById('elx-view-progress').style.display = target === 'progress' ? 'block' : 'none';
+      document.getElementById('elx-view-rating').style.display = target === 'rating' ? 'block' : 'none';
+      document.getElementById('elx-view-roadmap').style.display = target === 'roadmap' ? 'block' : 'none';
+      refreshModalData();
+    });
+  });
+
+  window.addEventListener('storage', refreshModalData);
+})();
+</script>
+</body>
+</html>
 </body>
 </html>
