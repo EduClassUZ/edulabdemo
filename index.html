@@ -15724,7 +15724,1594 @@ console.log("Jami yig'indi =", summa);</textarea>
   window.addEventListener('storage', refreshModalData);
 })();
 </script>
+   .elx-btn-fix {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9995;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+    box-sizing: border-box;
+  }
+
+  .elx-backdrop-fix {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+    padding: 12px;
+    overflow-y: auto;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+  }
+  .elx-backdrop-fix.is-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .elx-box-fix {
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+    border: 1px solid #e2e8f0;
+    box-sizing: border-box;
+  }
+  [data-theme="dark"] .elx-box-fix {
+    background: #111827;
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .elx-top-fix {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .elx-h3-fix {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .elx-x-fix {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(148, 163, 184, 0.14);
+    color: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .elx-nav-fix {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 5px;
+    border-radius: 15px;
+    background: rgba(148, 163, 184, 0.16);
+    margin-bottom: 16px;
+  }
+  .elx-nav-btn {
+    padding: 9px 8px;
+    border-radius: 11px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0.78;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .elx-nav-btn.is-active {
+    background: #2563eb;
+    color: #ffffff;
+    opacity: 1;
+  }
+
+  .elx-grid3-fix {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .elx-kpi-fix {
+    padding: 11px 8px;
+    border-radius: 16px;
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    text-align: center;
+    min-width: 0;
+  }
+  .elx-kpi-lbl {
+    font-size: 11px;
+    opacity: 0.75;
+    margin-bottom: 4px;
+  }
+  .elx-kpi-val {
+    font-size: 16px;
+    font-weight: 900;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .elx-shop-fix {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 15px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #ffffff;
+    margin-bottom: 14px;
+  }
+
+  .elx-panel-fix {
+    padding: 14px 15px;
+    border-radius: 18px;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    margin-bottom: 14px;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .elx-bars-fix {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 112px;
+    padding-top: 8px;
+  }
+  .elx-col-fix {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 4px;
+  }
+  .elx-track-fix {
+    width: 100%;
+    max-width: 26px;
+    height: 72px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .elx-fill-fix {
+    width: 100%;
+    max-height: 72px;
+    border-radius: 8px 8px 4px 4px;
+    background: linear-gradient(180deg, #60a5fa, #2563eb);
+  }
+  .elx-fill-fix.is-today {
+    background: linear-gradient(180deg, #fbbf24, #f59e0b);
+  }
+
+  .elx-barline-fix {
+    margin-bottom: 10px;
+  }
+  .elx-barline-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+  .elx-barline-bg {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+  }
+  .elx-barline-val {
+    max-width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: #2563eb;
+  }
+
+  .elx-rank-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 15px;
+    background: rgba(148, 163, 184, 0.09);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    margin-bottom: 8px;
+  }
+  .elx-rank-row.is-me {
+    border-color: #2563eb;
+    background: rgba(37, 99, 235, 0.12);
+  }
+
+  .elx-map-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 18px 10px 24px;
+    background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 55%, #f0f9ff 100%);
+    border: 1px solid rgba(59, 130, 246, 0.18);
+  }
+  [data-theme="dark"] .elx-map-box {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    border-color: rgba(148, 163, 184, 0.2);
+  }
+  .elx-map-stage {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 580px;
+    margin: 0 auto;
+  }
+  .elx-map-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .elx-map-cloud {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.72;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .elx-map-deco {
+    position: absolute;
+    font-size: 26px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .elx-map-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .elx-map-ring {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+  }
+  .elx-map-ring.is-now {
+    width: 72px;
+    height: 72px;
+  }
+  .elx-map-core {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 12.5px;
+  }
+  .elx-map-ring.is-now .elx-map-core {
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13.5px;
+  }
+  .elx-map-ring.is-lock .elx-map-core {
+    background: #f1f5f9;
+    color: #64748b;
+  }
+  .elx-map-label {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    white-space: nowrap;
+  }
+  .elx-map-label.is-now {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .elx-map-tip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.25);
+  }
+
+  @media (max-width: 640px) {
+    body {
+      padding-bottom: 76px !important;
+    }
+    .elx-btn-fix {
+      right: 12px;
+      bottom: 12px;
+      padding: 9px 13px;
+      font-size: 12px;
+      border-radius: 14px;
+    }
+    .elx-box-fix {
+      padding: 14px;
+      border-radius: 18px;
+      max-height: 92vh;
+    }
+    .elx-nav-btn {
+      font-size: 11.5px;
+      padding: 8px 6px;
+    }
+    .elx-kpi-val {
+      font-size: 14px;
+    }
+    .elx-shop-fix {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .elx-map-stage {
+      height: 520px;
+    }
+    .elx-map-ring {
+      width: 52px;
+      height: 52px;
+    }
+    .elx-map-ring.is-now {
+      width: 62px;
+      height: 62px;
+    }
+  }
+</style>
+
+<button type="button" class="elx-btn-fix" id="elxOpenHubBtn">
+  <span>🏆</span>
+  <span>Reyting &amp; Yo‘l</span>
+</button>
+
+<div class="elx-backdrop-fix" id="elxHubModal" role="dialog" aria-modal="true">
+  <div class="elx-box-fix">
+    <div class="elx-top-fix">
+      <h3 class="elx-h3-fix">O‘quv markazi</h3>
+      <button type="button" class="elx-x-fix" id="elxCloseHubBtn">✕</button>
+    </div>
+
+    <div class="elx-nav-fix" id="elxHubNav">
+      <button type="button" class="elx-nav-btn is-active" data-tab="stats">📊 Faollik &amp; Coin</button>
+      <button type="button" class="elx-nav-btn" data-tab="rating">🏆 Reyting</button>
+      <button type="button" class="elx-nav-btn" data-tab="roadmap">🗺️ Yo‘l xaritasi</button>
+    </div>
+
+    <div id="elxPaneStats"></div>
+    <div id="elxPaneRating" style="display:none;"></div>
+    <div id="elxPaneRoadmap" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const openBtn = document.getElementById('elxOpenHubBtn');
+  const closeBtn = document.getElementById('elxCloseHubBtn');
+  const modal = document.getElementById('elxHubModal');
+  const navBtns = Array.from(document.querySelectorAll('#elxHubNav .elx-nav-btn'));
+
+  const panes = {
+    stats: document.getElementById('elxPaneStats'),
+    rating: document.getElementById('elxPaneRating'),
+    roadmap: document.getElementById('elxPaneRoadmap')
+  };
+
+  let activeTab = 'stats';
+
+  function clamp100(n) {
+    const x = Number(n);
+    if (!Number.isFinite(x)) return 0;
+    return Math.min(100, Math.max(0, Math.round(x)));
+  }
+
+  function extractUserCandidate(obj, fallbackKey) {
+    if (!obj || typeof obj !== 'object') return null;
+    const coinsRaw = obj.coins ?? obj.coin ?? obj.totalCoins ?? obj.points ?? obj.score;
+    const hasName = obj.firstName || obj.name || obj.fullName || obj.username || obj.studentName;
+    if (coinsRaw === undefined && !hasName) return null;
+
+    let firstName = obj.firstName || '';
+    let lastName = obj.lastName || '';
+    if (!firstName && (obj.name || obj.fullName || obj.username || obj.studentName)) {
+      const full = String(obj.name || obj.fullName || obj.username || obj.studentName).trim();
+      const parts = full.split(/\s+/);
+      firstName = parts[0] || 'O‘quvchi';
+      lastName = parts.slice(1).join(' ');
+    }
+    if (!firstName) firstName = String(fallbackKey || 'O‘quvchi');
+
+    return {
+      id: String(obj.id || obj.uid || obj.userId || fallbackKey || firstName).trim(),
+      firstName: String(firstName).trim(),
+      lastName: String(lastName).trim(),
+      coins: Math.max(0, Number(coinsRaw) || 0),
+      streak: Math.max(1, Number(obj.streak ?? obj.days ?? 1) || 1),
+      grade: obj.grade || obj.sinf || obj.className || 'O‘quvchi',
+      color: obj.color || obj.avatarColor || '',
+      tests: Array.isArray(obj.tests) ? obj.tests : (Array.isArray(obj.results) ? obj.results : [])
+    };
+  }
+
+  function collectAllUsersFromStorage() {
+    const merged = new Map();
+    let activeId = '';
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      const val = localStorage.getItem(k);
+      if (!val) continue;
+
+      if (/active/i.test(k) && !val.trim().startsWith('{')) {
+        activeId = val.replace(/^"|"$/g, '').trim();
+        continue;
+      }
+
+      try {
+        const parsed = JSON.parse(val);
+        if (!parsed || typeof parsed !== 'object') continue;
+
+        if (parsed.activeUserId) activeId = String(parsed.activeUserId);
+        if (parsed.activeId) activeId = String(parsed.activeId);
+
+        const pushCandidate = (cand, keyHint) => {
+          const item = extractUserCandidate(cand, keyHint);
+          if (!item) return;
+          const mapKey = (item.id || (item.firstName + '_' + item.lastName)).toLowerCase();
+          const prev = merged.get(mapKey);
+          if (!prev || item.coins >= prev.coins) {
+            merged.set(mapKey, Object.assign({}, prev || {}, item));
+          }
+        };
+
+        if (parsed.users && typeof parsed.users === 'object') {
+          if (Array.isArray(parsed.users)) {
+            parsed.users.forEach((u, idx) => pushCandidate(u, 'u_' + idx));
+          } else {
+            Object.entries(parsed.users).forEach(([uid, u]) => pushCandidate(u, uid));
+          }
+        }
+
+        if (Array.isArray(parsed)) {
+          parsed.forEach((u, idx) => pushCandidate(u, 'arr_' + idx));
+        } else if (!parsed.users) {
+          pushCandidate(parsed, k);
+        }
+      } catch (e) {}
+    }
+
+    if (window.EduLabStore) {
+      try {
+        if (typeof window.EduLabStore.getAllUsers === 'function') {
+          (window.EduLabStore.getAllUsers() || []).forEach((u, idx) => {
+            const item = extractUserCandidate(u, 'store_' + idx);
+            if (item) {
+              const mapKey = item.id.toLowerCase();
+              const prev = merged.get(mapKey);
+              if (!prev || item.coins >= prev.coins) merged.set(mapKey, Object.assign({}, prev || {}, item));
+            }
+          });
+        }
+        if (typeof window.EduLabStore.getCurrentUser === 'function') {
+          const cur = window.EduLabStore.getCurrentUser();
+          if (cur && cur.id) activeId = String(cur.id);
+        }
+      } catch (e) {}
+    }
+
+    const allUsers = Array.from(merged.values());
+    let current = allUsers.find(u => u.id === activeId) || allUsers[0];
+    if (!current) {
+      current = { id: 'local_user', firstName: 'O‘quvchi', lastName: '', coins: 0, streak: 1, grade: 'O‘quvchi', tests: [] };
+      allUsers.push(current);
+    }
+
+    const earners = allUsers
+      .filter(u => (Number(u.coins) || 0) > 0 || u.id === current.id)
+      .slice()
+      .sort((a, b) => (Number(b.coins) || 0) - (Number(a.coins) || 0));
+
+    const board = earners.length ? earners : allUsers.slice().sort((a, b) => (Number(b.coins) || 0) - (Number(a.coins) || 0));
+    const rankIdx = board.findIndex(u => u.id === current.id);
+    const rank = rankIdx >= 0 ? rankIdx + 1 : board.length + 1;
+
+    return { current, board, rank };
+  }
+
+  function drawStats(current, rank) {
+    if (!panes.stats) return;
+    const coins = Math.max(0, Number(current.coins) || 0);
+    const streak = Math.max(1, Number(current.streak) || 1);
+    const tests = Array.isArray(current.tests) ? current.tests : [];
+    const avgPct = tests.length
+      ? clamp100(tests.reduce((s, t) => s + clamp100(t.pct), 0) / tests.length)
+      : 0;
+
+    const days = ['Du', 'Se', 'Cho', 'Pa', 'Ju', 'Sha', 'Ya'];
+    const totals = [0, 0, 0, 0, 0, 0, 0];
+    tests.forEach((t, i) => {
+      const add = Number(t.earnedCoins) > 0 ? Math.min(200, Number(t.earnedCoins)) : Math.max(1, Math.round(clamp100(t.pct) / 25));
+      totals[i % 7] += add;
+    });
+    if (totals[6] === 0 && coins > 0) totals[6] = Math.min(coins, 20);
+
+    const maxVal = Math.max(5, ...totals);
+    const bars = days.map((d, i) => {
+      const h = Math.min(72, Math.max(6, Math.round((totals[i] / maxVal) * 72)));
+      return `
+        <div class="elx-col-fix">
+          <span style="font-size:10.5px;font-weight:700;">${totals[i]}</span>
+          <div class="elx-track-fix">
+            <div class="elx-fill-fix ${i === 6 ? 'is-today' : ''}" style="height:${h}px;"></div>
+          </div>
+          <span style="font-size:10.5px;font-weight:700;opacity:0.75;">${d}</span>
+        </div>
+      `;
+    }).join('');
+
+    const doneCount = tests.length;
+    const goalPct = clamp100((doneCount / Math.max(5, doneCount)) * 100);
+
+    panes.stats.innerHTML = `
+      <div class="elx-grid3-fix">
+        <div class="elx-kpi-fix"><div class="elx-kpi-lbl">Coinlar</div><div class="elx-kpi-val">🪙 ${coins}</div></div>
+        <div class="elx-kpi-fix"><div class="elx-kpi-lbl">Streak</div><div class="elx-kpi-val">🔥 ${streak}</div></div>
+        <div class="elx-kpi-fix"><div class="elx-kpi-lbl">Reyting</div><div class="elx-kpi-val">🏆 #${rank}</div></div>
+      </div>
+
+      <div class="elx-shop-fix">
+        <div>
+          <div style="font-weight:800;font-size:13.5px;">Coin Shop <span style="font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.25);margin-left:6px;">TEZ KUNDA</span></div>
+          <div style="font-size:11.5px;opacity:0.95;margin-top:2px;">Coinlaringiz profilingizda avtomatik saqlanadi</div>
+        </div>
+        <div style="padding:6px 11px;border-radius:12px;background:rgba(255,255,255,0.22);font-weight:800;font-size:12px;">🪙 ${coins}</div>
+      </div>
+
+      <div class="elx-panel-fix">
+        <div style="font-size:13px;font-weight:800;margin-bottom:4px;">Haftalik faollik (coin)</div>
+        <div class="elx-bars-fix">${bars}</div>
+      </div>
+
+      <div class="elx-panel-fix" style="margin-bottom:0;">
+        <div style="font-size:13px;font-weight:800;margin-bottom:10px;">Natijalar</div>
+        <div class="elx-barline-fix">
+          <div class="elx-barline-top"><span>Bajarilgan topshiriqlar</span><strong>${doneCount} ta</strong></div>
+          <div class="elx-barline-bg"><div class="elx-barline-val" style="width:${goalPct}%;"></div></div>
+        </div>
+        <div class="elx-barline-fix" style="margin-bottom:0;">
+          <div class="elx-barline-top"><span>O‘rtacha ko‘rsatkich</span><strong>${avgPct}%</strong></div>
+          <div class="elx-barline-bg"><div class="elx-barline-val" style="width:${avgPct}%;"></div></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function drawRating(board, current) {
+    if (!panes.rating) return;
+    const medals = ['🥇', '🥈', '🥉'];
+    const colors = ['#7c3aed', '#10b981', '#ec4899', '#f59e0b', '#2563eb'];
+
+    const listHtml = board.map((u, i) => {
+      const isMe = u.id === current.id;
+      const uCoins = Math.max(0, Number(u.coins) || 0);
+      const first = u.firstName || 'O‘quvchi';
+      const last = u.lastName ? ` ${u.lastName[0]}.` : '';
+      const ini = ((first[0] || '') + (u.lastName ? u.lastName[0] : (first[1] || ''))).toUpperCase();
+      const bg = u.color || colors[i % colors.length];
+      const badge = i < 3 ? medals[i] : String(i + 1);
+
+      let extra = '';
+      if (isMe && i > 0) {
+        const diff = Math.max(1, (Math.max(0, Number(board[i - 1].coins) || 0)) - uCoins + 1);
+        extra = ` • #${i} ga +${diff} coin`;
+      }
+
+      return `
+        <div class="elx-rank-row ${isMe ? 'is-me' : ''}">
+          <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+            <span style="width:20px;text-align:center;font-weight:800;font-size:13px;">${badge}</span>
+            <div style="width:34px;height:34px;border-radius:11px;background:${bg};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;flex-shrink:0;">${ini}</div>
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${first}${last} ${isMe ? '(Siz)' : ''}</div>
+              <div style="font-size:11px;opacity:0.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.grade || 'O‘quvchi'} • 🔥 ${Math.max(1, Number(u.streak) || 1)} kun${extra}</div>
+            </div>
+          </div>
+          <span style="padding:4px 9px;border-radius:999px;background:rgba(245,158,11,0.18);color:#d97706;font-weight:800;font-size:12px;white-space:nowrap;">🪙 ${uCoins}</span>
+        </div>
+      `;
+    }).join('');
+
+    panes.rating.innerHTML = `
+      <div class="elx-panel-fix" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="font-size:14px;">🏆 Coin olganlar reytingi</strong>
+          <span style="font-size:11.5px;opacity:0.72;">${board.length} ta ishtirokchi</span>
+        </div>
+        ${listHtml}
+      </div>
+    `;
+  }
+
+  function drawRoadmap(current) {
+    if (!panes.roadmap) return;
+    const tests = Array.isArray(current.tests) ? current.tests : [];
+    const latestPct = tests.length ? clamp100(tests[0].pct) : 0;
+    const streak = Math.max(1, Number(current.streak) || 1);
+    const unlocked = Math.min(7, Math.max(1, streak + (tests.length > 0 ? 1 : 0)));
+
+    const coords = [
+      { day: 1, x: 26, y: 11 },
+      { day: 2, x: 70, y: 24 },
+      { day: 3, x: 30, y: 38 },
+      { day: 4, x: 72, y: 52 },
+      { day: 5, x: 28, y: 66 },
+      { day: 6, x: 70, y: 80 },
+      { day: 7, x: 46, y: 92 }
+    ];
+
+    const nodes = coords.map((p, idx) => {
+      const isNow = p.day === unlocked && p.day < 7;
+      const isLock = p.day > unlocked;
+      const isDone = p.day < unlocked || (p.day === 7 && latestPct >= 85);
+
+      let pct = 0;
+      if (isDone) pct = 100;
+      else if (isNow) pct = latestPct || 40;
+      else if (tests[idx]) pct = clamp100(tests[idx].pct);
+
+      const deg = Math.round((pct / 100) * 360);
+      const ringBg = isLock
+        ? '#cbd5e1'
+        : isNow
+          ? `conic-gradient(#fbbf24 0deg ${deg}deg, #bfdbfe ${deg}deg 360deg)`
+          : `conic-gradient(#f59e0b 0deg ${deg}deg, #e2e8f0 ${deg}deg 360deg)`;
+
+      return `
+        <div class="elx-map-pin" style="left:${p.x}%;top:${p.y}%;">
+          ${isNow ? '<div class="elx-map-tip"><span>🤖</span><span>Bugun shu yerdamiz!</span></div>' : ''}
+          <div class="elx-map-ring ${isNow ? 'is-now' : isLock ? 'is-lock' : ''}" style="background:${ringBg};">
+            <div class="elx-map-core">${isLock ? '🔒' : pct + '%'}</div>
+          </div>
+          <span class="elx-map-label ${isNow ? 'is-now' : ''}">Day ${p.day}${isNow ? ' • Bugun' : ''}</span>
+        </div>
+      `;
+    }).join('');
+
+    panes.roadmap.innerHTML = `
+      <div class="elx-panel-fix" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14px;">🗺️ 7 kunlik o‘quv yo‘li</strong>
+          <span style="font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(37,99,235,0.14);color:#2563eb;font-weight:700;">Streak: ${streak} kun • Oxirgi: ${latestPct}%</span>
+        </div>
+        <div class="elx-map-box">
+          <div class="elx-map-stage">
+            <span class="elx-map-cloud" style="left:4%;top:22%;">☁️</span>
+            <span class="elx-map-cloud" style="right:4%;top:36%;">☁️</span>
+            <span class="elx-map-cloud" style="left:6%;top:72%;">☁️</span>
+            <span class="elx-map-deco" style="right:6%;top:10%;">🌳</span>
+            <span class="elx-map-deco" style="left:5%;top:50%;">🌲</span>
+            <span class="elx-map-deco" style="right:5%;bottom:3%;">⛰️</span>
+            <svg class="elx-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M 26 11 C 50 11, 70 15, 70 24 C 70 33, 30 29, 30 38 C 30 47, 72 43, 72 52 C 72 61, 28 57, 28 66 C 28 75, 70 71, 70 80 C 70 88, 56 90, 46 92" fill="none" stroke="#94a3b8" stroke-width="1.35" stroke-dasharray="2.4 2.2" stroke-linecap="round" opacity="0.7"/>
+            </svg>
+            ${nodes}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function applyTab(tabName) {
+    activeTab = panes[tabName] ? tabName : 'stats';
+    navBtns.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-tab') === activeTab));
+    Object.keys(panes).forEach(k => {
+      if (panes[k]) panes[k].style.display = k === activeTab ? 'block' : 'none';
+    });
+    const { current, board, rank } = collectAllUsersFromStorage();
+    drawStats(current, rank);
+    drawRating(board, current);
+    drawRoadmap(current);
+  }
+
+  if (openBtn && modal) {
+    openBtn.addEventListener('click', () => {
+      modal.classList.add('is-open');
+      applyTab(activeTab);
+    });
+  }
+
+  if (closeBtn && modal) {
+    closeBtn.addEventListener('click', () => modal.classList.remove('is-open'));
+  }
+
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('is-open');
+    });
+  }
+
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => applyTab(btn.getAttribute('data-tab')));
+  });
+})();
+</script>
+<script>
+(function() {
+  const btn = document.getElementById('elxOpenHubBtn');
+  if (!btn) return;
+
+  btn.style.position = 'static';
+  btn.style.right = 'auto';
+  btn.style.bottom = 'auto';
+  btn.style.zIndex = 'auto';
+  btn.style.boxShadow = '0 4px 12px rgba(37, 99, 235, 0.25)';
+
+  function placeBtnCleanly() {
+    if (!btn.parentNode) return;
+    const kabinetBtn = Array.from(document.querySelectorAll('button, a')).find(el =>
+      /kabinet va tahlil/i.test((el.textContent || '').trim())
+    );
+    if (kabinetBtn && kabinetBtn.parentNode) {
+      if (btn.previousElementSibling !== kabinetBtn) {
+        kabinetBtn.insertAdjacentElement('afterend', btn);
+      }
+      return;
+    }
+    const header = document.querySelector('header, nav, .topbar, .navbar');
+    if (header && btn.parentNode !== header) {
+      header.appendChild(btn);
+    }
+  }
+
+  placeBtnCleanly();
+  setTimeout(placeBtnCleanly, 300);
+  new MutationObserver(placeBtnCleanly).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<script>
+(function() {
+  const btn = document.getElementById('elxOpenHubBtn');
+  if (btn) btn.remove();
+
+  const nav = document.getElementById('elxHubNav');
+  if (nav) {
+    nav.style.gridTemplateColumns = 'repeat(2, 1fr)';
+    const btns = Array.from(nav.querySelectorAll('.elx-nav-btn'));
+    btns.forEach(b => {
+      const t = b.getAttribute('data-tab');
+      if (t === 'stats' || t === 'progress') {
+        b.remove();
+      } else if (t === 'rating') {
+        b.textContent = '🏆 Reyting';
+        b.classList.add('is-active');
+      } else if (t === 'roadmap') {
+        b.textContent = '🗺️ Yo‘l';
+      }
+    });
+  }
+
+  const statsPane = document.getElementById('elxPaneStats');
+  if (statsPane) statsPane.remove();
+
+  const ratingPane = document.getElementById('elxPaneRating');
+  const roadmapPane = document.getElementById('elxPaneRoadmap');
+  if (ratingPane && roadmapPane) {
+    ratingPane.style.display = 'block';
+    roadmapPane.style.display = 'none';
+  }
+})();
+</script>
+<style>
+  #elxQuickBar {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 9995;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .elx-qbtn {
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3);
+  }
+  .elx-qbtn.sec {
+    background: #0f172a;
+  }
+  #elxMainModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+    padding: 14px;
+    overflow-y: auto;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+  }
+  #elxMainModal.open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .elx-sheet {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+    box-sizing: border-box;
+  }
+  [data-theme="dark"] .elx-sheet {
+    background: #111827;
+    color: #f8fafc;
+  }
+  .elx-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .elx-sheet-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 5px;
+    border-radius: 14px;
+    background: rgba(148, 163, 184, 0.16);
+    margin-bottom: 16px;
+  }
+  .elx-stab {
+    padding: 9px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .elx-stab.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .elx-user-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(148, 163, 184, 0.09);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    margin-bottom: 8px;
+  }
+  .elx-user-row.me {
+    border-color: #2563eb;
+    background: rgba(37, 99, 235, 0.12);
+  }
+  .elx-path-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 540px;
+    margin: 0 auto;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #eff6ff, #e0f2fe);
+    overflow: hidden;
+  }
+  .elx-path-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    z-index: 2;
+  }
+  .elx-path-circle {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+  }
+  .elx-path-core {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 12px;
+  }
+  .elx-path-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  @media (max-width: 640px) {
+    #elxQuickBar {
+      left: 10px;
+      bottom: 10px;
+    }
+    .elx-qbtn {
+      padding: 8px 11px;
+      font-size: 11.5px;
+    }
+  }
+</style>
+
+<div id="elxQuickBar">
+  <button type="button" class="elx-qbtn" id="elxOpenRatingBtn">🏆 Reyting</button>
+  <button type="button" class="elx-qbtn sec" id="elxOpenPathBtn">🗺️ Yo‘l</button>
+</div>
+
+<div id="elxMainModal" role="dialog" aria-modal="true">
+  <div class="elx-sheet">
+    <div class="elx-sheet-head">
+      <strong style="font-size:17px;">EduLab Reyting &amp; Yo‘l</strong>
+      <button type="button" id="elxCloseMainModal" style="width:34px;height:34px;border-radius:10px;border:1px solid #cbd5e1;background:transparent;color:inherit;font-weight:800;cursor:pointer;">✕</button>
+    </div>
+
+    <div class="elx-sheet-tabs">
+      <button type="button" class="elx-stab active" data-view="rating">🏆 Reyting</button>
+      <button type="button" class="elx-stab" data-view="path">🗺️ Yo‘l</button>
+    </div>
+
+    <div id="elxViewRating"></div>
+    <div id="elxViewPath" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const modal = document.getElementById('elxMainModal');
+  const openRatingBtn = document.getElementById('elxOpenRatingBtn');
+  const openPathBtn = document.getElementById('elxOpenPathBtn');
+  const closeBtn = document.getElementById('elxCloseMainModal');
+  const tabs = Array.from(document.querySelectorAll('#elxMainModal .elx-stab'));
+  const viewRating = document.getElementById('elxViewRating');
+  const viewPath = document.getElementById('elxViewPath');
+
+  function getAllCoinUsers() {
+    const map = new Map();
+    let activeId = '';
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      const raw = localStorage.getItem(k);
+      if (!raw) continue;
+
+      if (/active/i.test(k) && !raw.trim().startsWith('{')) {
+        activeId = raw.replace(/^"|"$/g, '').trim();
+        continue;
+      }
+
+      try {
+        const data = JSON.parse(raw);
+        if (!data || typeof data !== 'object') continue;
+        if (data.activeUserId) activeId = String(data.activeUserId);
+        if (data.activeId) activeId = String(data.activeId);
+
+        const addObj = (u, idFallback) => {
+          if (!u || typeof u !== 'object') return;
+          const coins = Number(u.coins ?? u.coin ?? u.points ?? u.score ?? 0) || 0;
+          const fullName = String(u.fullName || u.name || `${u.firstName || ''} ${u.lastName || ''}`).trim();
+          if (!fullName && !coins) return;
+          const id = String(u.id || u.uid || idFallback || fullName).trim();
+          const key = (id + '|' + fullName).toLowerCase();
+          const prev = map.get(key);
+          if (!prev || coins >= prev.coins) {
+            map.set(key, {
+              id,
+              name: fullName || 'Foydalanuvchi',
+              coins,
+              streak: Math.max(1, Number(u.streak || 1) || 1),
+              grade: u.grade || u.sinf || 'O‘quvchi',
+              tests: Array.isArray(u.tests) ? u.tests : []
+            });
+          }
+        };
+
+        if (data.users && typeof data.users === 'object') {
+          if (Array.isArray(data.users)) data.users.forEach((u, idx) => addObj(u, 'u_' + idx));
+          else Object.entries(data.users).forEach(([uid, u]) => addObj(u, uid));
+        } else if (Array.isArray(data)) {
+          data.forEach((u, idx) => addObj(u, 'a_' + idx));
+        } else {
+          addObj(data, k);
+        }
+      } catch (e) {}
+    }
+
+    const list = Array.from(map.values());
+    const current = list.find(u => u.id === activeId) || list[0] || {
+      id: 'me', name: 'O‘quvchi', coins: 0, streak: 1, grade: 'O‘quvchi', tests: []
+    };
+
+    const earners = list
+      .filter(u => u.coins > 0 || u.id === current.id)
+      .sort((a, b) => b.coins - a.coins);
+
+    return { current, earners: earners.length ? earners : [current] };
+  }
+
+  function renderRating() {
+    const { current, earners } = getAllCoinUsers();
+    const medals = ['🥇', '🥈', '🥉'];
+
+    const html = earners.map((u, idx) => {
+      const isMe = u.id === current.id;
+      const badge = idx < 3 ? medals[idx] : String(idx + 1);
+      return `
+        <div class="elx-user-row ${isMe ? 'me' : ''}">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <strong style="width:22px;text-align:center;">${badge}</strong>
+            <div style="min-width:0;">
+              <div style="font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.name} ${isMe ? '(Siz)' : ''}</div>
+              <div style="font-size:11.5px;opacity:0.72;">${u.grade} • 🔥 ${u.streak} kun</div>
+            </div>
+          </div>
+          <span style="padding:5px 10px;border-radius:999px;background:rgba(245,158,11,0.18);color:#d97706;font-weight:800;font-size:12px;">🪙 ${u.coins}</span>
+        </div>
+      `;
+    }).join('');
+
+    viewRating.innerHTML = `
+      <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+        <strong>🏆 Coin olganlar reytingi</strong>
+        <span style="font-size:12px;opacity:0.7;">${earners.length} ta ishtirokchi</span>
+      </div>
+      ${html}
+    `;
+  }
+
+  function renderPath() {
+    const { current } = getAllCoinUsers();
+    const tests = Array.isArray(current.tests) ? current.tests : [];
+    const latestPct = tests.length ? Math.min(100, Math.max(0, Number(tests[0].pct) || 0)) : 0;
+    const unlocked = Math.min(7, Math.max(1, current.streak + (tests.length > 0 ? 1 : 0)));
+
+    const coords = [
+      { day: 1, x: 26, y: 12 },
+      { day: 2, x: 70, y: 25 },
+      { day: 3, x: 30, y: 39 },
+      { day: 4, x: 72, y: 53 },
+      { day: 5, x: 28, y: 67 },
+      { day: 6, x: 70, y: 80 },
+      { day: 7, x: 48, y: 91 }
+    ];
+
+    const nodes = coords.map((p, i) => {
+      const isNow = p.day === unlocked && p.day < 7;
+      const isLock = p.day > unlocked;
+      const isDone = p.day < unlocked || (p.day === 7 && latestPct >= 85);
+      const pct = isDone ? 100 : isNow ? (latestPct || 40) : isLock ? 0 : Math.min(100, Number(tests[i]?.pct) || 0);
+      const deg = Math.round((pct / 100) * 360);
+      const bg = isLock ? '#cbd5e1' : `conic-gradient(#f59e0b 0deg ${deg}deg, #e2e8f0 ${deg}deg 360deg)`;
+
+      return `
+        <div class="elx-path-node" style="left:${p.x}%;top:${p.y}%;">
+          <div class="elx-path-circle" style="background:${bg};">
+            <div class="elx-path-core">${isLock ? '🔒' : pct + '%'}</div>
+          </div>
+          <span class="elx-path-pill">Day ${p.day}</span>
+        </div>
+      `;
+    }).join('');
+
+    viewPath.innerHTML = `
+      <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+        <strong>🗺️ 7 kunlik yo‘l</strong>
+        <span style="font-size:12px;opacity:0.75;">🔥 ${current.streak} kun • ${latestPct}%</span>
+      </div>
+      <div class="elx-path-wrap">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M 26 12 C 50 12, 70 16, 70 25 C 70 34, 30 30, 30 39 C 30 48, 72 44, 72 53 C 72 62, 28 58, 28 67 C 28 76, 70 72, 70 80 C 70 87, 56 89, 48 91" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="2.4 2.2"/>
+        </svg>
+        ${nodes}
+      </div>
+    `;
+  }
+
+  function switchView(name) {
+    const isRating = name === 'rating';
+    viewRating.style.display = isRating ? 'block' : 'none';
+    viewPath.style.display = isRating ? 'none' : 'block';
+    tabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-view') === name));
+    renderRating();
+    renderPath();
+  }
+
+  openRatingBtn.addEventListener('click', () => {
+    modal.classList.add('open');
+    switchView('rating');
+  });
+  openPathBtn.addEventListener('click', () => {
+    modal.classList.add('open');
+    switchView('path');
+  });
+  closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+  tabs.forEach(t => t.addEventListener('click', () => switchView(t.getAttribute('data-view'))));
+})();
+</script>
+<style id="elxCleanStyle">
+  /* Avvalgi barcha elx tugma va modallarni bir joydan boshqarish */
+  #elx-launch-btn,
+  #elxOpenHubBtn,
+  .elx-btn-fix {
+    display: none !important;
+  }
+
+  #elxSoloBar {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9995;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .elx-solo-btn {
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+    white-space: nowrap;
+  }
+  .elx-solo-btn.alt {
+    background: #0f172a;
+  }
+
+  #elxSoloModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+    padding: 14px;
+    overflow-y: auto;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+  }
+  #elxSoloModal.open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .elx-solo-dialog {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+    box-sizing: border-box;
+  }
+  [data-theme="dark"] .elx-solo-dialog {
+    background: #111827;
+    color: #f8fafc;
+  }
+  .elx-solo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .elx-solo-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 5px;
+    border-radius: 14px;
+    background: rgba(148, 163, 184, 0.16);
+    margin-bottom: 16px;
+  }
+  .elx-solo-tab {
+    padding: 9px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .elx-solo-tab.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .elx-solo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(148, 163, 184, 0.09);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    margin-bottom: 8px;
+  }
+  .elx-solo-row.me {
+    border-color: #2563eb;
+    background: rgba(37, 99, 235, 0.12);
+  }
+  .elx-solo-map {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 540px;
+    margin: 0 auto;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #eff6ff, #e0f2fe);
+    overflow: hidden;
+  }
+  .elx-solo-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    z-index: 2;
+  }
+  .elx-solo-ring {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+  }
+  .elx-solo-core {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 12px;
+  }
+  .elx-solo-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  @media (max-width: 640px) {
+    body {
+      padding-bottom: 74px !important;
+    }
+    #elxSoloBar {
+      right: 10px;
+      bottom: 10px;
+      gap: 6px;
+    }
+    .elx-solo-btn {
+      padding: 8px 11px;
+      font-size: 11.5px;
+    }
+    .elx-solo-map {
+      height: 480px;
+    }
+  }
+</style>
+
+<div id="elxSoloBar">
+  <button type="button" class="elx-solo-btn" id="elxSoloRatingBtn">🏆 Reyting</button>
+  <button type="button" class="elx-solo-btn alt" id="elxSoloPathBtn">🗺️ Yo‘l</button>
+</div>
+
+<div id="elxSoloModal" role="dialog" aria-modal="true">
+  <div class="elx-solo-dialog">
+    <div class="elx-solo-head">
+      <strong style="font-size:17px;">Reyting &amp; Yo‘l</strong>
+      <button type="button" id="elxSoloClose" style="width:34px;height:34px;border-radius:10px;border:1px solid #cbd5e1;background:transparent;color:inherit;font-weight:800;cursor:pointer;">✕</button>
+    </div>
+
+    <div class="elx-solo-tabs">
+      <button type="button" class="elx-solo-tab active" data-solo="rating">🏆 Reyting</button>
+      <button type="button" class="elx-solo-tab" data-solo="path">🗺️ Yo‘l</button>
+    </div>
+
+    <div id="elxSoloViewRating"></div>
+    <div id="elxSoloViewPath" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // Avvalgi dublikat elx bar va modallarni olib tashlaymiz
+  ['elxQuickBar', 'elxMainModal', 'elx-launch-btn', 'elx-modal-backdrop', 'elxHubModal', 'elxOpenHubBtn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  });
+
+  const modal = document.getElementById('elxSoloModal');
+  const openRating = document.getElementById('elxSoloRatingBtn');
+  const openPath = document.getElementById('elxSoloPathBtn');
+  const closeBtn = document.getElementById('elxSoloClose');
+  const tabs = Array.from(document.querySelectorAll('#elxSoloModal .elx-solo-tab'));
+  const viewRating = document.getElementById('elxSoloViewRating');
+  const viewPath = document.getElementById('elxSoloViewPath');
+
+  function getUsers() {
+    const map = new Map();
+    let activeId = '';
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      const raw = localStorage.getItem(k);
+      if (!raw) continue;
+
+      if (/active/i.test(k) && !raw.trim().startsWith('{')) {
+        activeId = raw.replace(/^"|"$/g, '').trim();
+        continue;
+      }
+
+      try {
+        const data = JSON.parse(raw);
+        if (!data || typeof data !== 'object') continue;
+        if (data.activeUserId) activeId = String(data.activeUserId);
+        if (data.activeId) activeId = String(data.activeId);
+
+        const pushUser = (u, fb) => {
+          if (!u || typeof u !== 'object') return;
+          const coins = Number(u.coins ?? u.coin ?? u.points ?? u.score ?? 0) || 0;
+          const name = String(u.fullName || u.name || `${u.firstName || ''} ${u.lastName || ''}`).trim();
+          if (!name && !coins) return;
+          const id = String(u.id || u.uid || fb || name).trim();
+          const key = (id + '|' + name).toLowerCase();
+          const prev = map.get(key);
+          if (!prev || coins >= prev.coins) {
+            map.set(key, {
+              id,
+              name: name || 'Foydalanuvchi',
+              coins,
+              streak: Math.max(1, Number(u.streak || 1) || 1),
+              grade: u.grade || u.sinf || 'O‘quvchi',
+              tests: Array.isArray(u.tests) ? u.tests : []
+            });
+          }
+        };
+
+        if (data.users && typeof data.users === 'object') {
+          if (Array.isArray(data.users)) data.users.forEach((u, idx) => pushUser(u, 'u_' + idx));
+          else Object.entries(data.users).forEach(([uid, u]) => pushUser(u, uid));
+        } else if (Array.isArray(data)) {
+          data.forEach((u, idx) => pushUser(u, 'a_' + idx));
+        } else {
+          pushUser(data, k);
+        }
+      } catch (e) {}
+    }
+
+    const list = Array.from(map.values());
+    const current = list.find(u => u.id === activeId) || list[0] || {
+      id: 'me', name: 'O‘quvchi', coins: 0, streak: 1, grade: 'O‘quvchi', tests: []
+    };
+
+    const earners = list
+      .filter(u => u.coins > 0 || u.id === current.id)
+      .sort((a, b) => b.coins - a.coins);
+
+    return { current, earners: earners.length ? earners : [current] };
+  }
+
+  function paintRating() {
+    const { current, earners } = getUsers();
+    const medals = ['🥇', '🥈', '🥉'];
+
+    const rows = earners.map((u, i) => {
+      const isMe = u.id === current.id;
+      const badge = i < 3 ? medals[i] : String(i + 1);
+      return `
+        <div class="elx-solo-row ${isMe ? 'me' : ''}">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <strong style="width:22px;text-align:center;">${badge}</strong>
+            <div style="min-width:0;">
+              <div style="font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.name} ${isMe ? '(Siz)' : ''}</div>
+              <div style="font-size:11.5px;opacity:0.72;">${u.grade} • 🔥 ${u.streak} kun</div>
+            </div>
+          </div>
+          <span style="padding:5px 10px;border-radius:999px;background:rgba(245,158,11,0.18);color:#d97706;font-weight:800;font-size:12px;">🪙 ${u.coins}</span>
+        </div>
+      `;
+    }).join('');
+
+    viewRating.innerHTML = `
+      <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+        <strong>🏆 Reyting</strong>
+        <span style="font-size:12px;opacity:0.7;">${earners.length} ta ishtirokchi</span>
+      </div>
+      ${rows}
+    `;
+  }
+
+  function paintPath() {
+    const { current } = getUsers();
+    const tests = Array.isArray(current.tests) ? current.tests : [];
+    const latestPct = tests.length ? Math.min(100, Math.max(0, Number(tests[0].pct) || 0)) : 0;
+    const unlocked = Math.min(7, Math.max(1, current.streak + (tests.length > 0 ? 1 : 0)));
+
+    const coords = [
+      { day: 1, x: 26, y: 12 },
+      { day: 2, x: 70, y: 25 },
+      { day: 3, x: 30, y: 39 },
+      { day: 4, x: 72, y: 53 },
+      { day: 5, x: 28, y: 67 },
+      { day: 6, x: 70, y: 80 },
+      { day: 7, x: 48, y: 91 }
+    ];
+
+    const nodes = coords.map((p, i) => {
+      const isNow = p.day === unlocked && p.day < 7;
+      const isLock = p.day > unlocked;
+      const isDone = p.day < unlocked || (p.day === 7 && latestPct >= 85);
+      const pct = isDone ? 100 : isNow ? (latestPct || 40) : isLock ? 0 : Math.min(100, Number(tests[i]?.pct) || 0);
+      const deg = Math.round((pct / 100) * 360);
+      const bg = isLock ? '#cbd5e1' : `conic-gradient(#f59e0b 0deg ${deg}deg, #e2e8f0 ${deg}deg 360deg)`;
+
+      return `
+        <div class="elx-solo-node" style="left:${p.x}%;top:${p.y}%;">
+          <div class="elx-solo-ring" style="background:${bg};">
+            <div class="elx-solo-core">${isLock ? '🔒' : pct + '%'}</div>
+          </div>
+          <span class="elx-solo-pill">Day ${p.day}</span>
+        </div>
+      `;
+    }).join('');
+
+    viewPath.innerHTML = `
+      <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+        <strong>🗺️ Yo‘l</strong>
+        <span style="font-size:12px;opacity:0.75;">🔥 ${current.streak} kun • ${latestPct}%</span>
+      </div>
+      <div class="elx-solo-map">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M 26 12 C 50 12, 70 16, 70 25 C 70 34, 30 30, 30 39 C 30 48, 72 44, 72 53 C 72 62, 28 58, 28 67 C 28 76, 70 72, 70 80 C 70 87, 56 89, 48 91" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="2.4 2.2"/>
+        </svg>
+        ${nodes}
+      </div>
+    `;
+  }
+
+  function setSoloTab(name) {
+    const isRating = name === 'rating';
+    viewRating.style.display = isRating ? 'block' : 'none';
+    viewPath.style.display = isRating ? 'none' : 'block';
+    tabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-solo') === name));
+    paintRating();
+    paintPath();
+  }
+
+  openRating.addEventListener('click', () => {
+    modal.classList.add('open');
+    setSoloTab('rating');
+  });
+  openPath.addEventListener('click', () => {
+    modal.classList.add('open');
+    setSoloTab('path');
+  });
+  closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+  tabs.forEach(t => t.addEventListener('click', () => setSoloTab(t.getAttribute('data-solo'))));
+})();
+</script>
 </body>
 </html>
 </body>
 </html>
+</body>
+</html>
+
